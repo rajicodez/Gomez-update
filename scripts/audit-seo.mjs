@@ -1,5 +1,15 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import ts from 'typescript';
+
+const require = createRequire(import.meta.url);
+const doctorModule = { exports: {} };
+const doctorSource = await fs.readFile('src/data/doctors.ts', 'utf8');
+new Function('require', 'module', 'exports', ts.transpileModule(doctorSource, {
+  compilerOptions: { module: ts.ModuleKind.CommonJS },
+}).outputText)(require, doctorModule, doctorModule.exports);
+const { doctors, getSpecialtyDisplayName } = doctorModule.exports;
 
 // Run against a production build: npm run start -- --port 3100
 // Then: node scripts/audit-seo.mjs http://127.0.0.1:3100
@@ -12,8 +22,8 @@ const visibleHtml = html => html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '
 const text = html => decode(visibleHtml(html).replace(/<[^>]*>/g, ' '));
 const get = async path => { const response = await fetch(base + path); assert.equal(response.status, 200, path); return response.text(); };
 
-const doctorSource = await fs.readFile('src/data/doctors.ts', 'utf8');
-const doctorNames = [...doctorSource.matchAll(/name: "([^"]+)"/g)].map(m => m[1]);
+const doctorNames = doctors.map(doctor => doctor.name);
+assert.equal(new Set(doctorNames).size, doctorNames.length, 'Unique doctor names');
 const getDoctorSlug = (name) => name.replace(/^Dr\.\s*|^Dr\s+/i, '').toLowerCase().replace(/\./g, '').trim().replace(/\s+/g, '-');
 const doctorSlugs = doctorNames.map(getDoctorSlug);
 
@@ -53,11 +63,20 @@ for (const [path, html] of pages) {
   await fs.access('public' + new URL(ogImage).pathname);
   const content = visibleHtml(html);
   assert.equal((content.match(/<h1\b/g) || []).length, 1, path + ': one h1');
+  let headingLevel = 0;
+  for (const heading of content.matchAll(/<h([1-6])\b/g)) {
+    const level = Number(heading[1]);
+    assert(level <= headingLevel + 1, path + ': skipped heading level h' + level);
+    headingLevel = level;
+  }
+  for (const input of [...tags(content, 'input'), ...tags(content, 'select'), ...tags(content, 'textarea')]) {
+    assert(input['aria-label'] || input['aria-labelledby'] || input.type === 'hidden', path + ': accessible form control');
+  }
   for (const image of tags(content, 'img')) {
     assert('alt' in image, path + ': missing image alt');
     const url = new URL(image.src, production);
     const imagePath = url.pathname === '/_next/image' ? url.searchParams.get('url') : url.pathname;
-    if (imagePath?.startsWith('/images/')) await fs.access('public' + imagePath);
+    if (imagePath?.startsWith('/images/')) await fs.access('public' + decodeURIComponent(imagePath));
   }
   const schemas = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
   assert(schemas.some(s => s['@graph']?.some(n => n['@type'] === 'Hospital')), path + ': Hospital schema');
@@ -87,13 +106,18 @@ for (const [path, html] of pages) {
       assert(ids.includes(decodeURIComponent(target.hash.slice(1))), path + ': missing anchor ' + href);
     }
   }
-  result.push({ path, title, canonical: canonical[0].href, schemas: schemas.map(s => s['@type'] || s['@graph'].map(n => n['@type'])) });
+  assert(schemas.some(s => ['WebPage', 'AboutPage', 'ContactPage'].includes(s['@type'])), path + ': page entity');
+  assert(!schemas.some(s => s['@type'] === 'AggregateRating' || s.aggregateRating), path + ': no invented ratings');
+  result.push({ path, title, description, canonical: canonical[0].href, h1Count: 1, htmlBytes: Buffer.byteLength(html), schemas: schemas.map(s => s['@type'] || s['@graph'].map(n => n['@type'])) });
 }
 
 // Doctor list page checks
 const doctorText = text(pages.get('/doctors'));
 for (const name of doctorNames) assert(doctorText.includes(name), 'Doctor missing from initial HTML: ' + name);
-for (const specialty of [...doctorSource.matchAll(/specialty: "([^"]+)"/g)].map(m => m[1])) assert(doctorText.includes(specialty), 'Specialty missing: ' + specialty);
+for (const doctor of doctors) {
+  assert(doctorText.includes(getSpecialtyDisplayName(doctor.specialty)), 'Specialty missing: ' + doctor.specialty);
+  assert(doctorText.includes(doctor.hospital), 'Hospital missing: ' + doctor.name);
+}
 
 // ItemList schema on /doctors checks
 const doctorPageSchemas = [...pages.get('/doctors').matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
@@ -113,6 +137,25 @@ for (const item of itemList.itemListElement) {
 const branchSource = await fs.readFile('src/data/branches.ts', 'utf8');
 const branchNames = [...branchSource.matchAll(/name: "((?:Dr\.|Mr\.)[^"]+)"/g)].map(m => m[1]);
 for (const name of branchNames) assert(text(pages.get('/branches/hanwella')).includes(name), 'Branch specialist missing: ' + name);
+assert.equal(new Set(branchNames).size, branchNames.length, 'Unique branch specialist names');
+const branchSchemas = [...pages.get('/branches/hanwella').matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
+const branchList = branchSchemas.find(s => s['@type'] === 'ItemList');
+assert.equal(branchList?.numberOfItems, branchNames.length, 'Hanwella schema count');
+assert.equal(branchList.itemListElement.length, branchNames.length, 'Hanwella schema coverage');
+const relocated = [
+  ['Dr. Rashanthi Perera', 'Obstetrician and Gynaecologist', 'Ninewells Hospital, Colombo'],
+  ['Dr. Poorna Weerasinghe', 'Dermatologist', 'DGH - Negombo'],
+  ['Dr. Heshani De Silva', 'Chest Physician', 'Nawalapitiya Base Hospital'],
+  ['Dr. Ajith Dissanayake', 'Cardiologist', 'Teaching Hospital Ragama'],
+];
+for (const [name, specialty, hospital] of relocated) {
+  assert(!doctorText.includes(name), 'Relocated doctor on main directory: ' + name);
+  const person = branchList.itemListElement.find(item => item.item.name === name)?.item;
+  assert.equal(person?.jobTitle, specialty, name + ': specialty');
+  assert.equal(person?.affiliation.name, hospital, name + ': hospital');
+  assert.equal(person?.workLocation['@id'], production + '/branches/hanwella#clinic', name + ': branch');
+  for (const field of [name, specialty, hospital]) assert(text(pages.get('/branches/hanwella')).includes(field), 'Hanwella visible text: ' + field);
+}
 const packageSource = await fs.readFile('src/data/packages.ts', 'utf8');
 const prices = [...packageSource.matchAll(/price: "([^"]+)"/g)].map(m => m[1]);
 for (const [index, id] of [...'abcdefghi'].entries()) {
@@ -140,8 +183,7 @@ for (const path of ['/doctors/', '/services/', '/branches/hanwella/']) {
 
 // Historical doctor slug redirects
 const redirects = [
-  ['/doctors/rashanthi-perera', '/doctors/rashanthie-perera'],
-  ['/doctors/sanjaya-walawe-nayaka', '/doctors/sanjaya-walawenayaka'],
+  ...['rashanthi-perera', 'rashanthie-perera', 'poorna-weerasinghe', 'heshani-de-silva', 'ajith-dissanayake'].map(slug => ['/doctors/' + slug, '/branches/hanwella#visiting-specialists']),
   ['/doctors/v-g-abeywickrama', '/doctors/vg-abeywickrama'],
   ['/doctors/a-w-p-manjula', '/doctors/awp-manjula'],
   ['/doctors/tharaka-nanayakkara', '/doctors/tharaka-s-nanayakkara'],
@@ -150,13 +192,28 @@ for (const [src, dest] of redirects) {
   const res = await fetch(base + src, { redirect: 'manual' });
   assert.equal(res.status, 308, `Redirect status 308 for ${src}`);
   assert.equal(res.headers.get('location'), dest, `Redirect location for ${src}`);
+  const target = new URL(dest, base);
+  assert.equal((await fetch(target)).status, 200, 'Redirect must have a live destination: ' + src);
+  if (target.hash) assert(pages.get(target.pathname).includes('id="' + target.hash.slice(1) + '"'), 'Redirect anchor exists');
 }
 
 const queryPage = await get('/doctors?q=Sandamali&specialty=Family%20Doctor');
 assert.equal(tags(queryPage, 'link').find(l => l.rel === 'canonical')?.href, production + '/doctors');
 for (const name of doctorNames) assert(text(queryPage).includes(name), 'Query page initial directory: ' + name);
+for (const query of ['?q=Shakthiraj', '?specialty=Cardiologist', '?q=Thimali&specialty=ENT%20Specialist']) {
+  const response = await fetch(base + '/doctors' + query);
+  assert.equal(response.status, 200, 'Search remains available');
+  assert.equal(response.headers.get('x-robots-tag'), 'noindex, follow', 'Search variant noindex: ' + query);
+}
+const emptyQueryPage = await get('/doctors?q=&specialty=');
+assert.equal(tags(emptyQueryPage, 'link').find(l => l.rel === 'canonical')?.href, production + '/doctors', 'Empty filters canonicalize to full directory');
+const contactPage = pages.get('/contact');
+assert(text(contactPage).includes('This form does not send messages.'), 'Contact delivery limitation is visible');
+assert(!text(contactPage).includes('Message Sent'), 'No unsupported delivery success claim');
+assert(tags(contactPage, 'button').some(button => button.type === 'submit' && 'disabled' in button), 'Unconfigured contact submission is disabled');
+assert(!(await fetch(base + '/doctors')).headers.get('x-robots-tag')?.includes('noindex'), 'Main directory remains indexable');
 
-console.log(JSON.stringify({
+const report = {
   passed: true,
   publicPages: routes.length,
   doctorNames: doctorNames.length,
@@ -166,4 +223,7 @@ console.log(JSON.stringify({
   robots,
   doctorProfilesTested: doctorSlugs.length,
   redirectsTested: redirects.length,
-}, null, 2));
+  metadata: result,
+};
+if (process.argv[3]) await fs.writeFile(process.argv[3], JSON.stringify(report, null, 2) + '\n');
+console.log(JSON.stringify({ ...report, metadata: `${result.length} unique page metadata records validated` }, null, 2));

@@ -46,7 +46,7 @@ export function Hero() {
 
           <p className="mt-4 text-sm lg:text-base text-muted max-w-xl leading-relaxed">
           Gomez Hospital Pvt Ltd, in Avissawella, is the pioneer private hospital in Seethawakapura. 
-          We are the undisputed market leader in the private healthcare sector in the region for over 30 years.
+          We are the undisputed market leader in the private healthcare sector in the region for over 35 years.
 
           </p>
 

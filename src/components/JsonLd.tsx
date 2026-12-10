@@ -6,14 +6,24 @@ export function JsonLd({ data }: { data: Record<string, unknown> }) {
   }} />;
 }
 
-export function BreadcrumbJsonLd({ items }: {
+export function BreadcrumbJsonLd({ items, pageType = "WebPage" }: {
   items: { name: string; path: string }[];
+  pageType?: "WebPage" | "AboutPage" | "ContactPage";
 }) {
-  return <JsonLd data={{
+  const page = items[items.length - 1];
+  const url = canonicalUrl(page.path);
+  return <><JsonLd data={{
     "@context": "https://schema.org", "@type": "BreadcrumbList",
+    "@id": url + "#breadcrumb",
     itemListElement: [{ name: "Home", path: "/" }, ...items].map((item, index) => ({
       "@type": "ListItem", position: index + 1,
       name: item.name, item: canonicalUrl(item.path),
     })),
-  }} />;
+  }} /><JsonLd data={{
+    "@context": "https://schema.org", "@type": pageType,
+    "@id": url + "#webpage", url, name: page.name, inLanguage: "en",
+    isPartOf: { "@id": canonicalUrl("/") + "#website" },
+    publisher: { "@id": canonicalUrl("/") + "#hospital" },
+    breadcrumb: { "@id": url + "#breadcrumb" },
+  }} /></>;
 }

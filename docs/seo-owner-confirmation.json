@@ -1,0 +1,315 @@
+{
+  "status": "Pending owner confirmation; no business values changed",
+  "scope": "All src TS/TSX/CSS files; consumers of shared data are listed in the report",
+  "inventory": {
+    "emails": [
+      {
+        "file": "src/app/careers/page.tsx",
+        "line": 91,
+        "text": "const careersEmail = \"gomezhospital.careers@gmail.com\";"
+      },
+      {
+        "file": "src/app/careers/page.tsx",
+        "line": 220,
+        "text": "href=\"mailto:gomezhospital.careers@gmail.com?subject=Job%20Application%20-%20Gomez%20Hospital\""
+      },
+      {
+        "file": "src/components/TopBar.tsx",
+        "line": 50,
+        "text": "<a href=\"mailto:info@gomezhospital.lk\" className=\"hidden lg:flex items-center gap-1.5 text-white/60 hover:text-white/90 text-[13px] font-medium transition-colors\">"
+      },
+      {
+        "file": "src/components/TopBar.tsx",
+        "line": 52,
+        "text": "info@gomezhospital.lk"
+      },
+      {
+        "file": "src/data/site.ts",
+        "line": 11,
+        "text": "email: \"gomezhospital@gmail.com\","
+      }
+    ],
+    "hanwellaLaboratoryHours": [
+      {
+        "file": "src/app/branches/[slug]/page.tsx",
+        "line": 18,
+        "text": "{ name: \"Laboratory Services\", hours: \"7:00 AM – 8:00 PM\", icon: TestTubes },"
+      },
+      {
+        "file": "src/data/branches.ts",
+        "line": 31,
+        "text": "{ label: \"Laboratory\", value: \"6:00 AM ΓÇô 9:00 PM\" },"
+      }
+    ],
+    "hanwellaAddresses": [
+      {
+        "file": "src/data/branches.ts",
+        "line": 27,
+        "text": "address: \"93/4/1, Main Street, Hanwella\","
+      },
+      {
+        "file": "src/data/centers.ts",
+        "line": 30,
+        "text": "address: [\"93/4/1/1,\", \"Main Street,\", \"Hanwella.\"],"
+      }
+    ],
+    "hospitalAffiliationSpellings": [
+      {
+        "file": "src/data/doctors.ts",
+        "line": 68,
+        "text": "hospital: \"Gomez Private Hospital\","
+      },
+      {
+        "file": "src/data/doctors.ts",
+        "line": 78,
+        "text": "hospital: \"Avissawella Base Hospital\","
+      },
+      {
+        "file": "src/data/doctors.ts",
+        "line": 84,
+        "text": "hospital: \"Avissawella Base Hospital\","
+      },
+      {
+        "file": "src/data/doctors.ts",
+        "line": 90,
+        "text": "hospital: \"Avissawella Base Hospital\","
+      },
+      {
+        "file": "src/data/doctors.ts",
+        "line": 96,
+        "text": "hospital: \"Avissawella Base Hospital\","
+      },
+      {
+        "file": "src/data/doctors.ts",
+        "line": 102,
+        "text": "hospital: \"Avissawella Base Hospital\","
+      },
+      {
+        "file": "src/data/doctors.ts",
+        "line": 108,
+        "text": "hospital: \"Avissawella Base Hospital\","
+      },
+      {
+        "file": "src/data/doctors.ts",
+        "line": 114,
+        "text": "hospital: \"Avissawella Base Hospital\","
+      },
+      {
+        "file": "src/data/doctors.ts",
+        "line": 120,
+        "text": "hospital: \"Avissawella Base Hospital\","
+      },
+      {
+        "file": "src/data/doctors.ts",
+        "line": 126,
+        "text": "hospital: \"Avissawella Base Hospital\","
+      },
+      {
+        "file": "src/data/doctors.ts",
+        "line": 132,
+        "text": "hospital: \"Avissawella Base Hospital\","
+      },
+      {
+        "file": "src/data/doctors.ts",
+        "line": 138,
+        "text": "hospital: \"Avissawella Base Hospital\","
+      },
+      {
+        "file": "src/data/doctors.ts",
+        "line": 145,
+        "text": "hospital: \"Avissawella Base Hospital\","
+      },
+      {
+        "file": "src/data/doctors.ts",
+        "line": 152,
+        "text": "hospital: \"Avissawella Base Hospital\","
+      },
+      {
+        "file": "src/data/doctors.ts",
+        "line": 158,
+        "text": "hospital: \"Avissawella Base Hospital\","
+      },
+      {
+        "file": "src/data/doctors.ts",
+        "line": 165,
+        "text": "hospital: \"Avissawella Base Hospital\","
+      },
+      {
+        "file": "src/data/doctors.ts",
+        "line": 171,
+        "text": "hospital: \"Avissawella Base Hospital\","
+      },
+      {
+        "file": "src/data/doctors.ts",
+        "line": 177,
+        "text": "hospital: \"Avissawella Base Hospital\","
+      },
+      {
+        "file": "src/data/doctors.ts",
+        "line": 183,
+        "text": "hospital: \"Avissawella Base Hospital\","
+      },
+      {
+        "file": "src/data/doctors.ts",
+        "line": 189,
+        "text": "hospital: \"Avissawella Base Hospital\","
+      },
+      {
+        "file": "src/data/doctors.ts",
+        "line": 195,
+        "text": "hospital: \"Avissawella Base Hospital\","
+      },
+      {
+        "file": "src/data/doctors.ts",
+        "line": 201,
+        "text": "hospital: \"Avissawella Base Hospital\","
+      }
+    ],
+    "hospitalBusinessNames": [
+      {
+        "file": "src/app/about/page.tsx",
+        "line": 61,
+        "text": "description=\"Gomez Hospital Pvt Ltd is the leading private healthcare provider in Avissawella and Seethawakapura, delivering exceptional medical services for over 30 years.\""
+      },
+      {
+        "file": "src/app/branches/[slug]/page.tsx",
+        "line": 67,
+        "text": "...(branch.slug === \"hanwella\" ? { alternateName: \"Gomez Channel & Medical Center Hanwella\" } : {}),"
+      },
+      {
+        "file": "src/components/home/Hero.tsx",
+        "line": 48,
+        "text": "Gomez Hospital Pvt Ltd, in Avissawella, is the pioneer private hospital in Seethawakapura."
+      },
+      {
+        "file": "src/data/branches.ts",
+        "line": 24,
+        "text": "name: \"Hanwella Medical Center\","
+      },
+      {
+        "file": "src/data/site.ts",
+        "line": 2,
+        "text": "name: \"Gomez Hospital\","
+      }
+    ],
+    "encoding": [
+      {
+        "file": "src/data/branches.ts",
+        "line": 31,
+        "text": "{ label: \"Laboratory\", value: \"6:00 AM ΓÇô 9:00 PM\" },"
+      },
+      {
+        "file": "src/data/branches.ts",
+        "line": 69,
+        "text": "{ specialty: \"Counsellor\", name: \"Mr. Sisira Kumara\", hospital: \"ΓÇö\" },"
+      }
+    ],
+    "historyAndCountClaims": [
+      {
+        "file": "src/app/about/page.tsx",
+        "line": 61,
+        "text": "description=\"Gomez Hospital Pvt Ltd is the leading private healthcare provider in Avissawella and Seethawakapura, delivering exceptional medical services for over 30 years.\""
+      },
+      {
+        "file": "src/app/about/page.tsx",
+        "line": 74,
+        "text": "Founded in 1986 as a nursing home, Gomez Hospital was established by{\" \"}"
+      },
+      {
+        "file": "src/app/about/page.tsx",
+        "line": 82,
+        "text": "now a recognized member of the Private Health Regulatory Council. As the pioneer"
+      },
+      {
+        "file": "src/app/about/page.tsx",
+        "line": 84,
+        "text": "market leader, committed to offering high-quality, patient-centered care at optimal"
+      },
+      {
+        "file": "src/app/about/page.tsx",
+        "line": 109,
+        "text": "To be the leading private healthcare provider in Seethawakapura, delivering"
+      },
+      {
+        "file": "src/app/careers/page.tsx",
+        "line": 87,
+        "text": "{ icon: Users2, title: \"Supportive Team\", desc: \"Join a 30+ year legacy of teamwork.\" },"
+      },
+      {
+        "file": "src/components/home/About.tsx",
+        "line": 7,
+        "text": "{ icon: Award, title: \"Trusted Legacy\", desc: \"30+ years serving our community\" },"
+      },
+      {
+        "file": "src/components/home/About.tsx",
+        "line": 8,
+        "text": "{ icon: Users2, title: \"Expert Team\", desc: \"40+ specialist consultants\" },"
+      },
+      {
+        "file": "src/components/home/About.tsx",
+        "line": 46,
+        "text": "Three Decades of <br />"
+      },
+      {
+        "file": "src/components/home/About.tsx",
+        "line": 52,
+        "text": "Gomez Hospital is the leading private healthcare provider in Avissawella and"
+      },
+      {
+        "file": "src/components/home/About.tsx",
+        "line": 53,
+        "text": "Seethawakapura. Founded in 1986, we are committed to high-quality, patient-centered"
+      },
+      {
+        "file": "src/components/home/Hero.tsx",
+        "line": 7,
+        "text": "{ value: \"35+\", label: \"Years\" },"
+      },
+      {
+        "file": "src/components/home/Hero.tsx",
+        "line": 8,
+        "text": "{ value: \"40+\", label: \"Specialists\" },"
+      },
+      {
+        "file": "src/components/home/Hero.tsx",
+        "line": 48,
+        "text": "Gomez Hospital Pvt Ltd, in Avissawella, is the pioneer private hospital in Seethawakapura."
+      },
+      {
+        "file": "src/components/home/Hero.tsx",
+        "line": 49,
+        "text": "We are the undisputed market leader in the private healthcare sector in the region for over 35 years."
+      },
+      {
+        "file": "src/components/home/QuickActions.tsx",
+        "line": 163,
+        "text": "Find the right specialist from our team of 40+ consultant doctors."
+      },
+      {
+        "file": "src/components/home/Recognitions.tsx",
+        "line": 16,
+        "text": "title: \"30+ Years\","
+      },
+      {
+        "file": "src/components/home/Recognitions.tsx",
+        "line": 21,
+        "text": "title: \"40 Specialists\","
+      },
+      {
+        "file": "src/components/home/Recognitions.tsx",
+        "line": 26,
+        "text": "title: \"Regional Leader\","
+      },
+      {
+        "file": "src/components/home/TrustStrip.tsx",
+        "line": 4,
+        "text": "{ icon: Stethoscope, title: \"Expert Specialists\", sub: \"40+ consultants\" },"
+      },
+      {
+        "file": "src/data/site.ts",
+        "line": 6,
+        "text": "established: \"1986\","
+      }
+    ]
+  }
+}

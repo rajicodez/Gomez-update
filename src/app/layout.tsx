@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Noto_Sans_Sinhala } from "next/font/google";
-import { Analytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
+import { PrivacyAnalytics } from "@/components/PrivacyAnalytics";
 import "./globals.css";
 import { StickyHeader } from "@/components/StickyHeader";
 import { Footer } from "@/components/Footer";
@@ -70,7 +69,6 @@ const hospitalJsonLd = {
     "@type": "PostalAddress",
     streetAddress: "No.63, Colombo Road",
     addressLocality: "Avissawella",
-    postalCode: "10700",
     addressCountry: "LK",
   },
   geo: {
@@ -78,23 +76,7 @@ const hospitalJsonLd = {
     latitude: 6.9539248,
     longitude: 80.20675,
   },
-  openingHoursSpecification: [
-    {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday",
-        "Sunday",
-      ],
-      opens: "00:00",
-      closes: "23:59",
-    },
-  ],
-  priceRange: "$$",
+  sameAs: ["https://www.facebook.com/gomezhospital.lk"],
   contactPoint: [
     {
       "@type": "ContactPoint",
@@ -141,8 +123,7 @@ export default function RootLayout({
         <Footer />
         <WhatsAppFloat />
         <MobileBottomBar />
-        <Analytics />
-        <SpeedInsights />
+        <PrivacyAnalytics />
       </body>
     </html>
   );

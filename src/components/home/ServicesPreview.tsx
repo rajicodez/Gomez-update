@@ -1,5 +1,3 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -31,7 +29,7 @@ export function ServicesPreview() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {services.map((s, idx) => (
+          {services.map((s) => (
             <Link
               key={s.slug}
               href={`/services#${s.slug}`}

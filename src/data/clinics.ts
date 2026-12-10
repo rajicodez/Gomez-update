@@ -4,13 +4,14 @@ import {
   Apple, 
   HeartHandshake, 
   Users, 
-  Stethoscope 
+  Stethoscope,
+  type LucideIcon
 } from "lucide-react";
 
 export type Clinic = {
   id: string;
   name: string;
-  icon: any;
+  icon: LucideIcon;
   doctor: string | null;
 };
 

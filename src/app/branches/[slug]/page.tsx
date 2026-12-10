@@ -8,7 +8,8 @@ import {
 import { PageHero } from "@/components/PageHero";
 import { BranchDoctorTable } from "@/components/BranchDoctorTable";
 import { branches } from "@/data/branches";
-import { createPageMetadata } from "@/lib/seo";
+import { getDoctorSlug } from "@/data/doctors";
+import { canonicalUrl, createPageMetadata } from "@/lib/seo";
 
 const hanwellaServices = [
   { name: "Emergency Treatment Unit (ETU)", icon: Activity },
@@ -43,8 +44,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const branch = branches.find((b) => b.slug === slug);
   if (!branch) notFound();
   return createPageMetadata({
-    title: `${branch.name} | Gomez Hospital`,
-    description: `${branch.description} Find contact details, services and visiting specialists.`,
+    title: `${branch.shortName} Medical Center & Doctor Channeling | Gomez Hospital`,
+    description: `Find visiting specialists and doctor channeling at Gomez Hospital's ${branch.shortName} Medical Center. View affiliated hospitals, services, contact numbers and location.`,
     path: `/branches/${branch.slug}`,
     image: branch.slug === "hanwella" ? "/images/Gomez-Hospital-Hanwella.jpg" : branch.image,
     imageAlt: branch.name,
@@ -61,13 +62,35 @@ export default async function BranchPage({ params }: { params: Promise<{ slug: s
       <BreadcrumbJsonLd items={[{ name: branch.name, path: `/branches/${branch.slug}` }]} />
       <JsonLd data={{
         "@context": "https://schema.org", "@type": "MedicalClinic",
-        "@id": "https://gomezhospital.com/branches/" + branch.slug + "#clinic",
+        "@id": canonicalUrl(`/branches/${branch.slug}`) + "#clinic",
         name: branch.name, description: branch.description,
+        ...(branch.slug === "hanwella" ? { alternateName: "Gomez Channel & Medical Center Hanwella" } : {}),
         url: "https://gomezhospital.com/branches/" + branch.slug,
         image: "https://gomezhospital.com" + branch.image,
         telephone: branch.phones,
-        address: { "@type": "PostalAddress", streetAddress: branch.address, addressCountry: "LK" },
+        address: { "@type": "PostalAddress", streetAddress: branch.address, addressLocality: branch.shortName, addressCountry: "LK" },
         parentOrganization: { "@id": "https://gomezhospital.com/#hospital" },
+      }} />
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "@id": canonicalUrl(`/branches/${branch.slug}`) + "#visiting-specialists",
+        name: `${branch.shortName} Visiting Specialists`,
+        numberOfItems: branch.doctors.length,
+        itemListElement: branch.doctors.map((doctor, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          item: {
+            "@type": "Person",
+            "@id": canonicalUrl(`/branches/${branch.slug}`) + `#specialist-${getDoctorSlug(doctor.name)}`,
+            name: doctor.name,
+            jobTitle: doctor.specialty,
+            workLocation: { "@id": canonicalUrl(`/branches/${branch.slug}`) + "#clinic" },
+            ...(/hospital|\bDGH\b/i.test(doctor.hospital) ? {
+              affiliation: { "@type": "Hospital", name: doctor.hospital },
+            } : {}),
+          },
+        })),
       }} />
       <PageHero
         eyebrow="Branch"
@@ -83,7 +106,7 @@ export default async function BranchPage({ params }: { params: Promise<{ slug: s
               alt={branch.name}
               fill
               className="object-cover"
-              sizes="100vw"
+              sizes="(min-width: 1280px) 1232px, 100vw"
               priority
             />
           </div>
@@ -115,9 +138,9 @@ export default async function BranchPage({ params }: { params: Promise<{ slug: s
           <div className="grid lg:grid-cols-[1fr_2fr] gap-8">
             <aside className="space-y-6">
               <div className="bg-surface border border-border rounded-2xl p-6">
-                <h3 className="font-bold text-primary mb-4 flex items-center gap-2">
+                <h2 className="font-bold text-primary mb-4 flex items-center gap-2">
                   <MapPin size={18} className="text-accent" /> Contact
-                </h3>
+                </h2>
                 <p className="text-sm text-muted mb-4">{branch.address}</p>
                 <div className="space-y-2">
                   {branch.phones.map((p) => (
@@ -133,9 +156,9 @@ export default async function BranchPage({ params }: { params: Promise<{ slug: s
               </div>
 
               <div className="bg-surface border border-border rounded-2xl p-6">
-                <h3 className="font-bold text-primary mb-4 flex items-center gap-2">
+                <h2 className="font-bold text-primary mb-4 flex items-center gap-2">
                   <Clock size={18} className="text-accent" /> Operating Hours
-                </h3>
+                </h2>
                 <ul className="space-y-3 text-sm">
                   {branch.hours.map((h) => (
                     <li key={h.label} className="flex justify-between">
@@ -148,9 +171,9 @@ export default async function BranchPage({ params }: { params: Promise<{ slug: s
 
               {branch.slug === "hanwella" && (
                 <div className="bg-surface border border-border rounded-2xl p-6">
-                  <h3 className="font-bold text-primary mb-4 flex items-center gap-2">
+                  <h2 className="font-bold text-primary mb-4 flex items-center gap-2">
                     <Activity size={18} className="text-accent" /> Services Available
-                  </h3>
+                  </h2>
                   <ul className="space-y-3 text-sm">
                     {hanwellaServices.map((service, idx) => {
                       const Icon = service.icon;
@@ -187,8 +210,8 @@ export default async function BranchPage({ params }: { params: Promise<{ slug: s
               </div>
             </aside>
 
-            <div>
-              <h2 className="text-2xl font-bold text-primary mb-2">Visiting Specialists</h2>
+            <div className="min-w-0">
+              <h2 id="visiting-specialists" className="text-2xl font-bold text-primary mb-2 scroll-mt-24">Visiting Specialists</h2>
               <p className="text-muted mb-6">
                 {branch.doctors.length} specialists visit this branch. Search to find your doctor.
               </p>

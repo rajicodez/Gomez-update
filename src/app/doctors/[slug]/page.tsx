@@ -73,22 +73,16 @@ export default async function DoctorProfilePage({
     name: doctor.name,
     url: canonicalUrl(`/doctors/${slug}`),
     jobTitle: displaySpecialty,
-    description: `${doctor.name} is a consultant ${displaySpecialty} channeling at Gomez Hospital Avissawella.`,
+    description: [
+      `${doctor.name} is a ${displaySpecialty} channeling at Gomez Hospital Avissawella.`,
+      ...(doctor.credentials ?? []),
+    ].join(" "),
     ...(hasConfirmedAffiliation
       ? {
           affiliation: {
             "@type": "Organization",
             name: doctor.hospital,
           },
-        }
-      : {}),
-    ...(doctor.credentials && doctor.credentials.length > 0
-      ? {
-          hasCredential: doctor.credentials.map((cred) => ({
-            "@type": "EducationalOccupationalCredential",
-            credentialCategory: "degree",
-            name: cred,
-          })),
         }
       : {}),
   };

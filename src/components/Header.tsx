@@ -26,6 +26,7 @@ export function Header() {
               alt="Gomez Hospital logo"
               width={3776}
               height={2250}
+              sizes="(min-width: 1024px) 220px, 150px"
               className="absolute left-1/2 top-1/2 h-auto w-full -translate-x-1/2 -translate-y-1/2"
               priority
             />
@@ -46,7 +47,7 @@ export function Header() {
                     className="transition-transform group-hover:rotate-180"
                   />
                 </button>
-                <div className="absolute left-0 top-full pt-2 min-w-[240px] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
+                <div className="absolute left-0 top-full pt-2 min-w-[240px] opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all">
                   <div className="bg-white border border-border rounded-xl shadow-lg overflow-hidden py-1">
                     {link.children.map((child) => (
                       <Link
@@ -93,6 +94,7 @@ export function Header() {
           open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
         }`}
         aria-hidden={!open}
+        inert={!open}
       >
         <div className="min-h-0 bg-white border-t border-border max-h-[calc(100vh-4rem)] overflow-y-auto">
           <nav className="px-4 py-4 flex flex-col">

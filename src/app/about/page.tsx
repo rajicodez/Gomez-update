@@ -54,7 +54,7 @@ const management = [
 export default function AboutPage() {
   return (
     <>
-      <BreadcrumbJsonLd items={[{ name: "About Us", path: "/about" }]} />
+      <BreadcrumbJsonLd pageType="AboutPage" items={[{ name: "About Us", path: "/about" }]} />
       <PageHero
         eyebrow="About Us"
         title="Our Story"

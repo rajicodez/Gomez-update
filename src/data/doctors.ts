@@ -276,6 +276,7 @@ export function normalizeSearch(value: string): string {
   const cleaned = value
     .toLowerCase()
     .replace(/[.,\-_/]/g, " ")
+    .replace(/\bawissawella\b/g, "avissawella")
     .replace(/\s+/g, " ")
     .trim();
 

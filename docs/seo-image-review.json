@@ -1,0 +1,202 @@
+{
+  "scope": "Inspection and in-memory experiments only. No source image rewritten or installed dependency.",
+  "images": [
+    {
+      "name": "IMG_20251013_085906_1.png",
+      "file": "public/images/IMG_20251013_085906_1.png",
+      "bytes": 8373257,
+      "width": 2390,
+      "height": 1792,
+      "format": "png",
+      "alpha": true,
+      "references": []
+    },
+    {
+      "name": "Gemini_Generated_Image_k6wfi3k6wfi3k6wf.png",
+      "file": "public/images/Gemini_Generated_Image_k6wfi3k6wfi3k6wf.png",
+      "bytes": 8298739,
+      "width": 1984,
+      "height": 2176,
+      "format": "png",
+      "alpha": true,
+      "references": []
+    },
+    {
+      "name": "Gomez-Hospital-Hanwella.png",
+      "file": "public/images/Gomez-Hospital-Hanwella.png",
+      "bytes": 7972708,
+      "width": 2390,
+      "height": 1792,
+      "format": "png",
+      "alpha": true,
+      "references": []
+    },
+    {
+      "name": "about_us_2.png",
+      "file": "public/images/about_us_2.png",
+      "bytes": 7074364,
+      "width": 2976,
+      "height": 1430,
+      "format": "png",
+      "alpha": true,
+      "references": []
+    },
+    {
+      "name": "hero_test.png",
+      "file": "public/images/hero_test.png",
+      "bytes": 6875143,
+      "width": 2752,
+      "height": 1536,
+      "format": "png",
+      "alpha": true,
+      "references": []
+    },
+    {
+      "name": "about_us_3.png",
+      "file": "public/images/about_us_3.png",
+      "bytes": 6673067,
+      "width": 2048,
+      "height": 2048,
+      "format": "png",
+      "alpha": true,
+      "references": []
+    },
+    {
+      "name": "managing2.png",
+      "file": "public/images/managing2.png",
+      "bytes": 6617867,
+      "width": 1935,
+      "height": 2176,
+      "format": "png",
+      "alpha": true,
+      "references": []
+    },
+    {
+      "name": "Gomez-Hospital-Hanwella2.png",
+      "file": "public/images/Gomez-Hospital-Hanwella2.png",
+      "bytes": 6322332,
+      "width": 2343,
+      "height": 1757,
+      "format": "png",
+      "alpha": true,
+      "references": [
+        "src/data/branches.ts"
+      ]
+    },
+    {
+      "name": "about_us_img.png",
+      "file": "public/images/about_us_img.png",
+      "bytes": 4902493,
+      "width": 2816,
+      "height": 1536,
+      "format": "png",
+      "alpha": false,
+      "references": [
+        "src/app/about/page.tsx"
+      ]
+    },
+    {
+      "name": "IMG_20251013_085906_1.jpg",
+      "file": "public/images/IMG_20251013_085906_1.jpg",
+      "bytes": 4418074,
+      "width": 4160,
+      "height": 3120,
+      "format": "jpeg",
+      "alpha": false,
+      "references": []
+    },
+    {
+      "name": "about_us_4.png",
+      "file": "public/images/about_us_4.png",
+      "bytes": 4269842,
+      "width": 1779,
+      "height": 1779,
+      "format": "png",
+      "alpha": true,
+      "references": [
+        "src/components/home/About.tsx"
+      ]
+    },
+    {
+      "name": "Managing director.png",
+      "file": "public/images/Managing director.png",
+      "bytes": 3000817,
+      "width": 1219,
+      "height": 1524,
+      "format": "png",
+      "alpha": true,
+      "references": []
+    }
+  ],
+  "trials": [
+    {
+      "name": "Gomez-Hospital-Hanwella2.png",
+      "beforeBytes": 6322332,
+      "savedBytes": 4796950,
+      "identicalDecodedPixels": false,
+      "sameIccProfile": true,
+      "sourceSha256": "1079146cbe31b120582968b36048fe71fc3cc768c25cc1312ac7c893082dc81e",
+      "sourceModified": false,
+      "candidateBytes": 1525382,
+      "candidateAccepted": false,
+      "reason": "Candidate rejected: decoded pixels differed; no source file changed."
+    },
+    {
+      "name": "about_us_2.png",
+      "beforeBytes": 7074364,
+      "savedBytes": 5541746,
+      "identicalDecodedPixels": false,
+      "sameIccProfile": true,
+      "sourceSha256": "976521c22f0d971d6581eec40356e2b42819dfb87645e19dd9cad8038c128c45",
+      "sourceModified": false,
+      "candidateBytes": 1532618,
+      "candidateAccepted": false,
+      "reason": "Candidate rejected: decoded pixels differed; no source file changed."
+    }
+  ],
+  "exactPngTrials": [
+    {
+      "name": "Gomez-Hospital-Hanwella2.png",
+      "beforeBytes": 6322332,
+      "candidateBytes": 5714547,
+      "identicalDecodedPixels": true,
+      "sameRawInfo": true,
+      "sameIccProfile": true,
+      "original": {
+        "width": 2343,
+        "height": 1757,
+        "channels": 4,
+        "depth": "uchar",
+        "space": "srgb"
+      },
+      "output": {
+        "width": 2343,
+        "height": 1757,
+        "channels": 4,
+        "depth": "uchar",
+        "space": "srgb"
+      },
+      "sourceModified": false
+    },
+    {
+      "name": "about_us_img.png",
+      "beforeBytes": 4902493,
+      "candidateBytes": 4744973,
+      "savedBytes": 157520,
+      "identicalDecodedPixels": true,
+      "sameRawInfo": true,
+      "sameIccProfile": true,
+      "sourceModified": false
+    },
+    {
+      "name": "about_us_4.png",
+      "beforeBytes": 4269842,
+      "candidateBytes": 3996619,
+      "savedBytes": 273223,
+      "identicalDecodedPixels": true,
+      "sameRawInfo": true,
+      "sameIccProfile": true,
+      "sourceModified": false
+    }
+  ]
+}

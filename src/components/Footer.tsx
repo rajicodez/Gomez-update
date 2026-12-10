@@ -21,7 +21,7 @@ export function Footer() {
               Your trusted partner in healthcare, providing excellent medical services with a
               personal touch. Excellence in patient care since {site.established}.
             </p>
-            <h4 className="text-white font-semibold mb-3">Follow Us</h4>
+            <h2 className="text-white font-semibold mb-3">Follow Us</h2>
             <div className="flex items-center gap-3">
               <a
                 href="https://www.facebook.com/gomezhospital.lk"
@@ -42,7 +42,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="text-white font-semibold mb-4">Quick Links</h4>
+            <h2 className="text-white font-semibold mb-4">Quick Links</h2>
             <ul className="space-y-2 text-sm">
               {[
                 { href: "/", label: "Home" },
@@ -65,7 +65,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="text-white font-semibold mb-4">Our Branches</h4>
+            <h2 className="text-white font-semibold mb-4">Our Branches</h2>
             <ul className="space-y-2 text-sm">
               <li>
                 <Link
@@ -87,7 +87,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="text-white font-semibold mb-4">Contact</h4>
+            <h2 className="text-white font-semibold mb-4">Contact</h2>
             <ul className="space-y-3 text-sm text-white/70">
               <li className="flex gap-3">
                 <MapPin size={18} className="shrink-0 mt-0.5 text-accent" />

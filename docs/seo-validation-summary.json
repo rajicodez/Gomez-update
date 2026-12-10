@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-11",
+  "productionBuild": "passed",
+  "typeScript": "passed",
+  "changedFileLint": "passed",
+  "fullProjectLint": {
+    "errors": 0,
+    "warnings": 0,
+    "status": "passed after final cleanup",
+    "command": "npm run lint -- --max-warnings=0"
+  },
+  "productionAudit": {
+    "pages": 52,
+    "internalLinks": 86,
+    "doctorProfiles": 32,
+    "redirects": 8,
+    "branchSpecialists": 31
+  },
+  "dataChecks": {
+    "preservedDataFiles": 10,
+    "preservedHero": true,
+    "searchChecks": 126,
+    "specialtyFilters": 4,
+    "privacyChecks": 4
+  },
+  "browser": {
+    "routes": 52,
+    "viewportChecks": 104,
+    "widths": [
+      1440,
+      390
+    ],
+    "failures": 0,
+    "doctorGridColumns": {
+      "390": 1,
+      "768": 2,
+      "1440": 3
+    },
+    "doctorQueries": 3,
+    "hanwellaQueries": 11,
+    "hospitalResults": 21,
+    "bookingFocusTrap": true,
+    "escapeAndFocusReturn": true,
+    "homeSearch": true,
+    "keyboardBranchMenu": true,
+    "mobileNavigation": true,
+    "consoleErrors": 0,
+    "hanwella390": {
+      "beforeFixBodyWidth": 458,
+      "afterFixBodyWidth": 375,
+      "containerWidth": 342,
+      "tableWidth": 441
+    }
+  },
+  "htmlMeasurements": [
+    {
+      "route": "/",
+      "beforeHtmlBytes": 170292,
+      "afterHtmlBytes": 192811,
+      "beforeScripts": 9,
+      "afterScripts": 9
+    },
+    {
+      "route": "/doctors",
+      "beforeHtmlBytes": 192170,
+      "afterHtmlBytes": 196666,
+      "beforeScripts": 9,
+      "afterScripts": 9
+    },
+    {
+      "route": "/branches/hanwella",
+      "beforeHtmlBytes": 110294,
+      "afterHtmlBytes": 133457,
+      "beforeScripts": 9,
+      "afterScripts": 9
+    }
+  ],
+  "pageSpeed": {
+    "status": 429,
+    "reason": "Public API daily quota exceeded; no score available"
+  },
+  "live": {
+    "robotsStatus": 200,
+    "sitemapStatus": 200,
+    "httpRedirectStatus": 308,
+    "wwwRedirectStatus": 308,
+    "httpsDestination": "https://gomezhospital.com/"
+  },
+  "finalCleanupEvidence": "seo-cleanup-validation.json",
+  "contactDelivery": {
+    "configured": false,
+    "submissionDisabled": true,
+    "unsupportedSuccessRemoved": true
+  }
+}

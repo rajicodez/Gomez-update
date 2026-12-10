@@ -23,11 +23,11 @@ export const metadata = createPageMetadata({
 export default function ContactPage() {
   return (
     <>
-      <BreadcrumbJsonLd items={[{ name: "Contact", path: "/contact" }]} />
+      <BreadcrumbJsonLd pageType="ContactPage" items={[{ name: "Contact", path: "/contact" }]} />
       <PageHero
         eyebrow="Get In Touch"
         title="Contact Us"
-        description="We are here to help you 24/7. Reach out via any channel — visit, call, or send us a message."
+        description="Find hospital contact details, location and available ways to reach our team."
       />
 
       <section className="py-16 bg-white">
@@ -112,9 +112,10 @@ export default function ContactPage() {
               />
             </div>
             <div className="bg-surface border border-border rounded-2xl p-6 lg:p-8">
-              <h2 className="text-2xl font-bold text-primary mb-2">Send a Message</h2>
-              <p className="text-muted mb-6">
-                Fill out the form and our team will get back to you within 24 hours.
+              <h2 className="text-2xl font-bold text-primary mb-2">Online Messages</h2>
+              <p id="contact-delivery-notice" className="text-muted mb-6">
+                Online message delivery is currently unavailable. This form does not send messages.
+                Please call the hospital using the contact details above. Do not enter personal medical information here.
               </p>
               <ContactForm />
             </div>
