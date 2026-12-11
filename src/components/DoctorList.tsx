@@ -125,6 +125,7 @@ export function DoctorList({ doctors, specialties }: Props) {
           />
           <input
             type="text"
+            aria-label="Search doctors by name, specialty or hospital"
             value={query}
             onChange={(e) => {
               setQuery(e.target.value);
@@ -166,6 +167,7 @@ export function DoctorList({ doctors, specialties }: Props) {
           )}
         </div>
         <select
+          aria-label="Filter doctors by specialty"
           value={selectValue}
           onChange={(e) => setSpecialtyParam(e.target.value)}
           className="px-4 py-3 rounded-full border border-border bg-white focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/20 min-w-[200px]"

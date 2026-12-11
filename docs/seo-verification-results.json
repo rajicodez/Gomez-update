@@ -1,0 +1,889 @@
+{
+  "passed": true,
+  "publicPages": 52,
+  "doctorNames": 32,
+  "branchSpecialists": 31,
+  "packages": 9,
+  "internalLinks": 86,
+  "robots": "User-Agent: *\nAllow: /\n\nHost: https://gomezhospital.com\nSitemap: https://gomezhospital.com/sitemap.xml\n",
+  "doctorProfilesTested": 32,
+  "redirectsTested": 8,
+  "metadata": [
+    {
+      "path": "/",
+      "title": "Gomez Hospital Avissawella | Private Healthcare & Medical Services",
+      "description": "Gomez Hospital in Avissawella provides private healthcare, specialist consultations, laboratory, pharmacy, emergency, diagnostic, inpatient and channeling services.",
+      "canonical": "https://gomezhospital.com",
+      "h1Count": 1,
+      "htmlBytes": 192811,
+      "schemas": [
+        [
+          "Hospital",
+          "WebSite"
+        ],
+        "WebPage"
+      ]
+    },
+    {
+      "path": "/about",
+      "title": "About Gomez Hospital Avissawella | Our History & Team",
+      "description": "Learn about Gomez Hospital Avissawella, its history, leadership, medical team and commitment to quality healthcare in Seethawakapura.",
+      "canonical": "https://gomezhospital.com/about",
+      "h1Count": 1,
+      "htmlBytes": 76364,
+      "schemas": [
+        [
+          "Hospital",
+          "WebSite"
+        ],
+        "BreadcrumbList",
+        "AboutPage"
+      ]
+    },
+    {
+      "path": "/services",
+      "title": "Medical Services in Avissawella | Gomez Hospital",
+      "description": "Explore Gomez Hospital services in Avissawella, including specialist channeling, emergency care, laboratory, pharmacy, diagnostics, surgery and inpatient care.",
+      "canonical": "https://gomezhospital.com/services",
+      "h1Count": 1,
+      "htmlBytes": 200468,
+      "schemas": [
+        [
+          "Hospital",
+          "WebSite"
+        ],
+        "BreadcrumbList",
+        "WebPage",
+        "ItemList"
+      ]
+    },
+    {
+      "path": "/doctors",
+      "title": "Doctors in Avissawella | Gomez Hospital Specialist Channeling",
+      "description": "Find specialist doctors at Gomez Hospital Avissawella by name or specialty and book a channeling appointment for trusted medical care.",
+      "canonical": "https://gomezhospital.com/doctors",
+      "h1Count": 1,
+      "htmlBytes": 196666,
+      "schemas": [
+        [
+          "Hospital",
+          "WebSite"
+        ],
+        "BreadcrumbList",
+        "WebPage",
+        "ItemList"
+      ]
+    },
+    {
+      "path": "/health-packages",
+      "title": "Health Checkup Packages in Avissawella | Gomez Hospital",
+      "description": "Compare Gomez Hospital health checkup packages for general wellness, cardiac health, diabetes monitoring and older adults in Avissawella.",
+      "canonical": "https://gomezhospital.com/health-packages",
+      "h1Count": 1,
+      "htmlBytes": 87985,
+      "schemas": [
+        [
+          "Hospital",
+          "WebSite"
+        ],
+        "BreadcrumbList",
+        "WebPage"
+      ]
+    },
+    {
+      "path": "/promotion",
+      "title": "Healthcare Promotions & Discounts | Gomez Hospital",
+      "description": "View current Gomez Hospital promotions and discounts for laboratory, pharmacy and specialist channeling services in Avissawella.",
+      "canonical": "https://gomezhospital.com/promotion",
+      "h1Count": 1,
+      "htmlBytes": 69576,
+      "schemas": [
+        [
+          "Hospital",
+          "WebSite"
+        ],
+        "BreadcrumbList",
+        "WebPage"
+      ]
+    },
+    {
+      "path": "/event",
+      "title": "Health Events & Community Activities | Gomez Hospital",
+      "description": "Discover Gomez Hospital health camps, awareness sessions and community healthcare activities in and around Avissawella.",
+      "canonical": "https://gomezhospital.com/event",
+      "h1Count": 1,
+      "htmlBytes": 76917,
+      "schemas": [
+        [
+          "Hospital",
+          "WebSite"
+        ],
+        "BreadcrumbList",
+        "WebPage"
+      ]
+    },
+    {
+      "path": "/careers",
+      "title": "Careers at Gomez Hospital | Healthcare Jobs in Avissawella",
+      "description": "Explore healthcare career opportunities at Gomez Hospital Avissawella for clinical, laboratory, administrative and support professionals.",
+      "canonical": "https://gomezhospital.com/careers",
+      "h1Count": 1,
+      "htmlBytes": 93941,
+      "schemas": [
+        [
+          "Hospital",
+          "WebSite"
+        ],
+        "BreadcrumbList",
+        "WebPage"
+      ]
+    },
+    {
+      "path": "/contact",
+      "title": "Contact Gomez Hospital Avissawella | Phone, Email & Location",
+      "description": "Contact Gomez Hospital in Avissawella for appointments, hospital services, pharmacy enquiries and 24/7 emergency or ambulance assistance.",
+      "canonical": "https://gomezhospital.com/contact",
+      "h1Count": 1,
+      "htmlBytes": 69738,
+      "schemas": [
+        [
+          "Hospital",
+          "WebSite"
+        ],
+        "BreadcrumbList",
+        "ContactPage"
+      ]
+    },
+    {
+      "path": "/collecting-centers",
+      "title": "Laboratory Sample Collection Centers | Gomez Hospital",
+      "description": "Find Gomez Hospital laboratory sample collection centers and contact numbers for convenient diagnostic testing services in Sri Lanka.",
+      "canonical": "https://gomezhospital.com/collecting-centers",
+      "h1Count": 1,
+      "htmlBytes": 78947,
+      "schemas": [
+        [
+          "Hospital",
+          "WebSite"
+        ],
+        "BreadcrumbList",
+        "WebPage"
+      ]
+    },
+    {
+      "path": "/branches/hanwella",
+      "title": "Hanwella Medical Center & Doctor Channeling | Gomez Hospital",
+      "description": "Find visiting specialists and doctor channeling at Gomez Hospital's Hanwella Medical Center. View affiliated hospitals, services, contact numbers and location.",
+      "canonical": "https://gomezhospital.com/branches/hanwella",
+      "h1Count": 1,
+      "htmlBytes": 133457,
+      "schemas": [
+        [
+          "Hospital",
+          "WebSite"
+        ],
+        "BreadcrumbList",
+        "WebPage",
+        "MedicalClinic",
+        "ItemList"
+      ]
+    },
+    {
+      "path": "/health-packages/a",
+      "title": "Package A – General Health Checkup | Gomez Hospital",
+      "description": "General Health Checkup at Gomez Hospital Avissawella. Comprehensive screening for all adults. View included tests and package details.",
+      "canonical": "https://gomezhospital.com/health-packages/a",
+      "h1Count": 1,
+      "htmlBytes": 79232,
+      "schemas": [
+        [
+          "Hospital",
+          "WebSite"
+        ],
+        "Service",
+        "BreadcrumbList",
+        "WebPage"
+      ]
+    },
+    {
+      "path": "/health-packages/b",
+      "title": "Package B – Smart Health Check | Gomez Hospital",
+      "description": "Smart Health Check at Gomez Hospital Avissawella. Essential checkup at an affordable price. View included tests and package details.",
+      "canonical": "https://gomezhospital.com/health-packages/b",
+      "h1Count": 1,
+      "htmlBytes": 76249,
+      "schemas": [
+        [
+          "Hospital",
+          "WebSite"
+        ],
+        "Service",
+        "BreadcrumbList",
+        "WebPage"
+      ]
+    },
+    {
+      "path": "/health-packages/c",
+      "title": "Package C – Elder Basic Package | Gomez Hospital",
+      "description": "Elder Basic Package at Gomez Hospital Avissawella. Adults over 50 — basic screening. View included tests and package details.",
+      "canonical": "https://gomezhospital.com/health-packages/c",
+      "h1Count": 1,
+      "htmlBytes": 73319,
+      "schemas": [
+        [
+          "Hospital",
+          "WebSite"
+        ],
+        "Service",
+        "BreadcrumbList",
+        "WebPage"
+      ]
+    },
+    {
+      "path": "/health-packages/d",
+      "title": "Package D – Elder Premium — Female | Gomez Hospital",
+      "description": "Elder Premium — Female at Gomez Hospital Avissawella. Premium screening for women over 50. View included tests and package details.",
+      "canonical": "https://gomezhospital.com/health-packages/d",
+      "h1Count": 1,
+      "htmlBytes": 73330,
+      "schemas": [
+        [
+          "Hospital",
+          "WebSite"
+        ],
+        "Service",
+        "BreadcrumbList",
+        "WebPage"
+      ]
+    },
+    {
+      "path": "/health-packages/e",
+      "title": "Package E – Elder Premium — Male | Gomez Hospital",
+      "description": "Elder Premium — Male at Gomez Hospital Avissawella. Premium screening for men over 50. View included tests and package details.",
+      "canonical": "https://gomezhospital.com/health-packages/e",
+      "h1Count": 1,
+      "htmlBytes": 71797,
+      "schemas": [
+        [
+          "Hospital",
+          "WebSite"
+        ],
+        "Service",
+        "BreadcrumbList",
+        "WebPage"
+      ]
+    },
+    {
+      "path": "/health-packages/f",
+      "title": "Package F – Cardiac Basic | Gomez Hospital",
+      "description": "Cardiac Basic at Gomez Hospital Avissawella. Basic heart health screening. View included tests and package details.",
+      "canonical": "https://gomezhospital.com/health-packages/f",
+      "h1Count": 1,
+      "htmlBytes": 71547,
+      "schemas": [
+        [
+          "Hospital",
+          "WebSite"
+        ],
+        "Service",
+        "BreadcrumbList",
+        "WebPage"
+      ]
+    },
+    {
+      "path": "/health-packages/g",
+      "title": "Package G – Cardiac Advance | Gomez Hospital",
+      "description": "Cardiac Advance at Gomez Hospital Avissawella. Comprehensive cardiac evaluation. View included tests and package details.",
+      "canonical": "https://gomezhospital.com/health-packages/g",
+      "h1Count": 1,
+      "htmlBytes": 71465,
+      "schemas": [
+        [
+          "Hospital",
+          "WebSite"
+        ],
+        "Service",
+        "BreadcrumbList",
+        "WebPage"
+      ]
+    },
+    {
+      "path": "/health-packages/h",
+      "title": "Package H – Diabetic Basic | Gomez Hospital",
+      "description": "Diabetic Basic at Gomez Hospital Avissawella. Essential diabetic monitoring. View included tests and package details.",
+      "canonical": "https://gomezhospital.com/health-packages/h",
+      "h1Count": 1,
+      "htmlBytes": 71525,
+      "schemas": [
+        [
+          "Hospital",
+          "WebSite"
+        ],
+        "Service",
+        "BreadcrumbList",
+        "WebPage"
+      ]
+    },
+    {
+      "path": "/health-packages/i",
+      "title": "Package I – Diabetic Premium | Gomez Hospital",
+      "description": "Diabetic Premium at Gomez Hospital Avissawella. Comprehensive diabetic evaluation. View included tests and package details.",
+      "canonical": "https://gomezhospital.com/health-packages/i",
+      "h1Count": 1,
+      "htmlBytes": 71685,
+      "schemas": [
+        [
+          "Hospital",
+          "WebSite"
+        ],
+        "Service",
+        "BreadcrumbList",
+        "WebPage"
+      ]
+    },
+    {
+      "path": "/doctors/sandamali-weerasinghe",
+      "title": "Dr. Sandamali Weerasinghe – Family Doctor | Gomez Hospital",
+      "description": "Consult with Dr. Sandamali Weerasinghe, specialist Family Doctor at Gomez Hospital Avissawella. View consultation details and book channeling appointments.",
+      "canonical": "https://gomezhospital.com/doctors/sandamali-weerasinghe",
+      "h1Count": 1,
+      "htmlBytes": 79900,
+      "schemas": [
+        [
+          "Hospital",
+          "WebSite"
+        ],
+        "BreadcrumbList",
+        "WebPage",
+        "Person"
+      ]
+    },
+    {
+      "path": "/doctors/jagath-dalpadadu",
+      "title": "Dr. Jagath Dalpadadu – Consultant Physician | Gomez Hospital",
+      "description": "Consult with Dr. Jagath Dalpadadu, specialist Consultant Physician at Gomez Hospital Avissawella. View consultation details and book channeling appointments.",
+      "canonical": "https://gomezhospital.com/doctors/jagath-dalpadadu",
+      "h1Count": 1,
+      "htmlBytes": 76138,
+      "schemas": [
+        [
+          "Hospital",
+          "WebSite"
+        ],
+        "BreadcrumbList",
+        "WebPage",
+        "Person"
+      ]
+    },
+    {
+      "path": "/doctors/prasanna-liyanage",
+      "title": "Dr. Prasanna Liyanage – Paediatrician | Gomez Hospital",
+      "description": "Consult with Dr. Prasanna Liyanage, specialist Paediatrician at Gomez Hospital Avissawella. View consultation details and book channeling appointments.",
+      "canonical": "https://gomezhospital.com/doctors/prasanna-liyanage",
+      "h1Count": 1,
+      "htmlBytes": 76020,
+      "schemas": [
+        [
+          "Hospital",
+          "WebSite"
+        ],
+        "BreadcrumbList",
+        "WebPage",
+        "Person"
+      ]
+    },
+    {
+      "path": "/doctors/chinthaka-rajapaksha",
+      "title": "Dr. Chinthaka Rajapaksha – Paediatrician | Gomez Hospital",
+      "description": "Consult with Dr. Chinthaka Rajapaksha, specialist Paediatrician at Gomez Hospital Avissawella. View consultation details and book channeling appointments.",
+      "canonical": "https://gomezhospital.com/doctors/chinthaka-rajapaksha",
+      "h1Count": 1,
+      "htmlBytes": 76168,
+      "schemas": [
+        [
+          "Hospital",
+          "WebSite"
+        ],
+        "BreadcrumbList",
+        "WebPage",
+        "Person"
+      ]
+    },
+    {
+      "path": "/doctors/pradeep-gunasekara",
+      "title": "Dr. Pradeep Gunasekara – Consultant Physician | Gomez Hospital",
+      "description": "Consult with Dr. Pradeep Gunasekara, specialist Consultant Physician at Gomez Hospital Avissawella. View consultation details and book channeling appointments.",
+      "canonical": "https://gomezhospital.com/doctors/pradeep-gunasekara",
+      "h1Count": 1,
+      "htmlBytes": 76252,
+      "schemas": [
+        [
+          "Hospital",
+          "WebSite"
+        ],
+        "BreadcrumbList",
+        "WebPage",
+        "Person"
+      ]
+    },
+    {
+      "path": "/doctors/awp-manjula",
+      "title": "Dr. A.W.P. Manjula – Surgeon | Gomez Hospital",
+      "description": "Consult with Dr. A.W.P. Manjula, specialist Surgeon at Gomez Hospital Avissawella. View consultation details and book channeling appointments.",
+      "canonical": "https://gomezhospital.com/doctors/awp-manjula",
+      "h1Count": 1,
+      "htmlBytes": 75667,
+      "schemas": [
+        [
+          "Hospital",
+          "WebSite"
+        ],
+        "BreadcrumbList",
+        "WebPage",
+        "Person"
+      ]
+    },
+    {
+      "path": "/doctors/shakthiraj",
+      "title": "Dr. Shakthiraj – Cardiologist | Gomez Hospital",
+      "description": "Consult with Dr. Shakthiraj, specialist Cardiologist at Gomez Hospital Avissawella. View consultation details and book channeling appointments.",
+      "canonical": "https://gomezhospital.com/doctors/shakthiraj",
+      "h1Count": 1,
+      "htmlBytes": 75741,
+      "schemas": [
+        [
+          "Hospital",
+          "WebSite"
+        ],
+        "BreadcrumbList",
+        "WebPage",
+        "Person"
+      ]
+    },
+    {
+      "path": "/doctors/dhanushka-karunarathne",
+      "title": "Dr. Dhanushka Karunarathne – Rheumatologist | Gomez Hospital",
+      "description": "Consult with Dr. Dhanushka Karunarathne, specialist Rheumatologist at Gomez Hospital Avissawella. View consultation details and book channeling appointments.",
+      "canonical": "https://gomezhospital.com/doctors/dhanushka-karunarathne",
+      "h1Count": 1,
+      "htmlBytes": 76239,
+      "schemas": [
+        [
+          "Hospital",
+          "WebSite"
+        ],
+        "BreadcrumbList",
+        "WebPage",
+        "Person"
+      ]
+    },
+    {
+      "path": "/doctors/vg-abeywickrama",
+      "title": "Dr. V.G. Abeywickrama – Dermatologist | Gomez Hospital",
+      "description": "Consult with Dr. V.G. Abeywickrama, specialist Dermatologist at Gomez Hospital Avissawella. View consultation details and book channeling appointments.",
+      "canonical": "https://gomezhospital.com/doctors/vg-abeywickrama",
+      "h1Count": 1,
+      "htmlBytes": 76049,
+      "schemas": [
+        [
+          "Hospital",
+          "WebSite"
+        ],
+        "BreadcrumbList",
+        "WebPage",
+        "Person"
+      ]
+    },
+    {
+      "path": "/doctors/aruna-rajapaksha",
+      "title": "Dr. Aruna Rajapaksha – Radiologist (USS) | Gomez Hospital",
+      "description": "Consult with Dr. Aruna Rajapaksha, specialist Radiologist (USS) at Gomez Hospital Avissawella. View consultation details and book channeling appointments.",
+      "canonical": "https://gomezhospital.com/doctors/aruna-rajapaksha",
+      "h1Count": 1,
+      "htmlBytes": 76102,
+      "schemas": [
+        [
+          "Hospital",
+          "WebSite"
+        ],
+        "BreadcrumbList",
+        "WebPage",
+        "Person"
+      ]
+    },
+    {
+      "path": "/doctors/jagath-kosgahakumbura",
+      "title": "Dr. Jagath Kosgahakumbura – Radiologist (USS) | Gomez Hospital",
+      "description": "Consult with Dr. Jagath Kosgahakumbura, specialist Radiologist (USS) at Gomez Hospital Avissawella. View consultation details and book channeling appointments.",
+      "canonical": "https://gomezhospital.com/doctors/jagath-kosgahakumbura",
+      "h1Count": 1,
+      "htmlBytes": 76313,
+      "schemas": [
+        [
+          "Hospital",
+          "WebSite"
+        ],
+        "BreadcrumbList",
+        "WebPage",
+        "Person"
+      ]
+    },
+    {
+      "path": "/doctors/pradeepika-hettiarachchi",
+      "title": "Dr. Pradeepika Hettiarachchi – Psychiatrist | Gomez Hospital",
+      "description": "Consult with Dr. Pradeepika Hettiarachchi, specialist Psychiatrist at Gomez Hospital Avissawella. View consultation details and book channeling appointments.",
+      "canonical": "https://gomezhospital.com/doctors/pradeepika-hettiarachchi",
+      "h1Count": 1,
+      "htmlBytes": 76280,
+      "schemas": [
+        [
+          "Hospital",
+          "WebSite"
+        ],
+        "BreadcrumbList",
+        "WebPage",
+        "Person"
+      ]
+    },
+    {
+      "path": "/doctors/buddhini-karunarathna",
+      "title": "Dr. Buddhini Karunarathna – Oncologist | Gomez Hospital",
+      "description": "Consult with Dr. Buddhini Karunarathna, specialist Oncologist at Gomez Hospital Avissawella. View consultation details and book channeling appointments.",
+      "canonical": "https://gomezhospital.com/doctors/buddhini-karunarathna",
+      "h1Count": 1,
+      "htmlBytes": 76088,
+      "schemas": [
+        [
+          "Hospital",
+          "WebSite"
+        ],
+        "BreadcrumbList",
+        "WebPage",
+        "Person"
+      ]
+    },
+    {
+      "path": "/doctors/thusitha-gunasekara",
+      "title": "Dr. Thusitha Gunasekara – Ophthalmologist | Gomez Hospital",
+      "description": "Consult with Dr. Thusitha Gunasekara, specialist Ophthalmologist at Gomez Hospital Avissawella. View consultation details and book channeling appointments.",
+      "canonical": "https://gomezhospital.com/doctors/thusitha-gunasekara",
+      "h1Count": 1,
+      "htmlBytes": 76138,
+      "schemas": [
+        [
+          "Hospital",
+          "WebSite"
+        ],
+        "BreadcrumbList",
+        "WebPage",
+        "Person"
+      ]
+    },
+    {
+      "path": "/doctors/thimali-kiriella",
+      "title": "Dr. Thimali Kiriella – ENT Specialist | Gomez Hospital",
+      "description": "Consult with Dr. Thimali Kiriella, specialist ENT Specialist at Gomez Hospital Avissawella. View consultation details and book channeling appointments.",
+      "canonical": "https://gomezhospital.com/doctors/thimali-kiriella",
+      "h1Count": 1,
+      "htmlBytes": 76074,
+      "schemas": [
+        [
+          "Hospital",
+          "WebSite"
+        ],
+        "BreadcrumbList",
+        "WebPage",
+        "Person"
+      ]
+    },
+    {
+      "path": "/doctors/kanishka-samarasinghe",
+      "title": "Dr. Kanishka Samarasinghe – Orthodontist | Gomez Hospital",
+      "description": "Consult with Dr. Kanishka Samarasinghe, specialist Orthodontist at Gomez Hospital Avissawella. View consultation details and book channeling appointments.",
+      "canonical": "https://gomezhospital.com/doctors/kanishka-samarasinghe",
+      "h1Count": 1,
+      "htmlBytes": 76290,
+      "schemas": [
+        [
+          "Hospital",
+          "WebSite"
+        ],
+        "BreadcrumbList",
+        "WebPage",
+        "Person"
+      ]
+    },
+    {
+      "path": "/doctors/sampath-marasinghe",
+      "title": "Dr. Sampath Marasinghe – Orthopaedic | Gomez Hospital",
+      "description": "Consult with Dr. Sampath Marasinghe, specialist Orthopaedic at Gomez Hospital Avissawella. View consultation details and book channeling appointments.",
+      "canonical": "https://gomezhospital.com/doctors/sampath-marasinghe",
+      "h1Count": 1,
+      "htmlBytes": 76032,
+      "schemas": [
+        [
+          "Hospital",
+          "WebSite"
+        ],
+        "BreadcrumbList",
+        "WebPage",
+        "Person"
+      ]
+    },
+    {
+      "path": "/doctors/harsha-jayasundara",
+      "title": "Dr. Harsha Jayasundara – Facio-maxillary Surgeon | Gomez Hospital",
+      "description": "Consult with Dr. Harsha Jayasundara, specialist Facio-maxillary Surgeon at Gomez Hospital Avissawella. View consultation details and book channeling appointments.",
+      "canonical": "https://gomezhospital.com/doctors/harsha-jayasundara",
+      "h1Count": 1,
+      "htmlBytes": 76301,
+      "schemas": [
+        [
+          "Hospital",
+          "WebSite"
+        ],
+        "BreadcrumbList",
+        "WebPage",
+        "Person"
+      ]
+    },
+    {
+      "path": "/doctors/madushankha-rathnayake",
+      "title": "Dr. Madushankha Rathnayake – Chest Physician | Gomez Hospital",
+      "description": "Consult with Dr. Madushankha Rathnayake, specialist Chest Physician at Gomez Hospital Avissawella. View consultation details and book channeling appointments.",
+      "canonical": "https://gomezhospital.com/doctors/madushankha-rathnayake",
+      "h1Count": 1,
+      "htmlBytes": 76281,
+      "schemas": [
+        [
+          "Hospital",
+          "WebSite"
+        ],
+        "BreadcrumbList",
+        "WebPage",
+        "Person"
+      ]
+    },
+    {
+      "path": "/doctors/tharaka-s-nanayakkara",
+      "title": "Dr. Tharaka S. Nanayakkara – VOG | Gomez Hospital",
+      "description": "Consult with Dr. Tharaka S. Nanayakkara, specialist VOG at Gomez Hospital Avissawella. View consultation details and book channeling appointments.",
+      "canonical": "https://gomezhospital.com/doctors/tharaka-s-nanayakkara",
+      "h1Count": 1,
+      "htmlBytes": 75986,
+      "schemas": [
+        [
+          "Hospital",
+          "WebSite"
+        ],
+        "BreadcrumbList",
+        "WebPage",
+        "Person"
+      ]
+    },
+    {
+      "path": "/doctors/sajith-bandara",
+      "title": "Dr. Sajith Bandara – VOG | Gomez Hospital",
+      "description": "Consult with Dr. Sajith Bandara, specialist VOG at Gomez Hospital Avissawella. View consultation details and book channeling appointments.",
+      "canonical": "https://gomezhospital.com/doctors/sajith-bandara",
+      "h1Count": 1,
+      "htmlBytes": 75629,
+      "schemas": [
+        [
+          "Hospital",
+          "WebSite"
+        ],
+        "BreadcrumbList",
+        "WebPage",
+        "Person"
+      ]
+    },
+    {
+      "path": "/doctors/priyantha-weerasinghe",
+      "title": "Dr. Priyantha Weerasinghe – Venereologist | Gomez Hospital",
+      "description": "Consult with Dr. Priyantha Weerasinghe, specialist Venereologist at Gomez Hospital Avissawella. View consultation details and book channeling appointments.",
+      "canonical": "https://gomezhospital.com/doctors/priyantha-weerasinghe",
+      "h1Count": 1,
+      "htmlBytes": 76169,
+      "schemas": [
+        [
+          "Hospital",
+          "WebSite"
+        ],
+        "BreadcrumbList",
+        "WebPage",
+        "Person"
+      ]
+    },
+    {
+      "path": "/doctors/sampath-withanawasam",
+      "title": "Dr. Sampath Withanawasam – Cardiologist | Gomez Hospital",
+      "description": "Consult with Dr. Sampath Withanawasam, specialist Cardiologist at Gomez Hospital Avissawella. View consultation details and book channeling appointments.",
+      "canonical": "https://gomezhospital.com/doctors/sampath-withanawasam",
+      "h1Count": 1,
+      "htmlBytes": 76138,
+      "schemas": [
+        [
+          "Hospital",
+          "WebSite"
+        ],
+        "BreadcrumbList",
+        "WebPage",
+        "Person"
+      ]
+    },
+    {
+      "path": "/doctors/srilal-liyanarachchi",
+      "title": "Dr. Srilal Liyanarachchi – Cardiologist | Gomez Hospital",
+      "description": "Consult with Dr. Srilal Liyanarachchi, specialist Cardiologist at Gomez Hospital Avissawella. View consultation details and book channeling appointments.",
+      "canonical": "https://gomezhospital.com/doctors/srilal-liyanarachchi",
+      "h1Count": 1,
+      "htmlBytes": 76124,
+      "schemas": [
+        [
+          "Hospital",
+          "WebSite"
+        ],
+        "BreadcrumbList",
+        "WebPage",
+        "Person"
+      ]
+    },
+    {
+      "path": "/doctors/lilani-p-weerasekara",
+      "title": "Dr. Lilani P. Weerasekara – Rheumatologist | Gomez Hospital",
+      "description": "Consult with Dr. Lilani P. Weerasekara, specialist Rheumatologist at Gomez Hospital Avissawella. View consultation details and book channeling appointments.",
+      "canonical": "https://gomezhospital.com/doctors/lilani-p-weerasekara",
+      "h1Count": 1,
+      "htmlBytes": 76176,
+      "schemas": [
+        [
+          "Hospital",
+          "WebSite"
+        ],
+        "BreadcrumbList",
+        "WebPage",
+        "Person"
+      ]
+    },
+    {
+      "path": "/doctors/sanjaya-heiyanthuduwa",
+      "title": "Dr. Sanjaya Heiyanthuduwa – Nephrologist | Gomez Hospital",
+      "description": "Consult with Dr. Sanjaya Heiyanthuduwa, specialist Nephrologist at Gomez Hospital Avissawella. View consultation details and book channeling appointments.",
+      "canonical": "https://gomezhospital.com/doctors/sanjaya-heiyanthuduwa",
+      "h1Count": 1,
+      "htmlBytes": 76149,
+      "schemas": [
+        [
+          "Hospital",
+          "WebSite"
+        ],
+        "BreadcrumbList",
+        "WebPage",
+        "Person"
+      ]
+    },
+    {
+      "path": "/doctors/jalitha-thinna-arachchi",
+      "title": "Dr. Jalitha Thinna Arachchi – Nephrologist | Gomez Hospital",
+      "description": "Consult with Dr. Jalitha Thinna Arachchi, specialist Nephrologist at Gomez Hospital Avissawella. View consultation details and book channeling appointments.",
+      "canonical": "https://gomezhospital.com/doctors/jalitha-thinna-arachchi",
+      "h1Count": 1,
+      "htmlBytes": 76223,
+      "schemas": [
+        [
+          "Hospital",
+          "WebSite"
+        ],
+        "BreadcrumbList",
+        "WebPage",
+        "Person"
+      ]
+    },
+    {
+      "path": "/doctors/surath-munasinghe",
+      "title": "Dr. Surath Munasinghe – Neurosurgeon | Gomez Hospital",
+      "description": "Consult with Dr. Surath Munasinghe, specialist Neurosurgeon at Gomez Hospital Avissawella. View consultation details and book channeling appointments.",
+      "canonical": "https://gomezhospital.com/doctors/surath-munasinghe",
+      "h1Count": 1,
+      "htmlBytes": 75984,
+      "schemas": [
+        [
+          "Hospital",
+          "WebSite"
+        ],
+        "BreadcrumbList",
+        "WebPage",
+        "Person"
+      ]
+    },
+    {
+      "path": "/doctors/t-thivakaran",
+      "title": "Dr. T. Thivakaran – Neurologist | Gomez Hospital",
+      "description": "Consult with Dr. T. Thivakaran, specialist Neurologist at Gomez Hospital Avissawella. View consultation details and book channeling appointments.",
+      "canonical": "https://gomezhospital.com/doctors/t-thivakaran",
+      "h1Count": 1,
+      "htmlBytes": 75719,
+      "schemas": [
+        [
+          "Hospital",
+          "WebSite"
+        ],
+        "BreadcrumbList",
+        "WebPage",
+        "Person"
+      ]
+    },
+    {
+      "path": "/doctors/rukshani-rupasingha",
+      "title": "Dr. Rukshani Rupasingha – Neurologist | Gomez Hospital",
+      "description": "Consult with Dr. Rukshani Rupasingha, specialist Neurologist at Gomez Hospital Avissawella. View consultation details and book channeling appointments.",
+      "canonical": "https://gomezhospital.com/doctors/rukshani-rupasingha",
+      "h1Count": 1,
+      "htmlBytes": 76034,
+      "schemas": [
+        [
+          "Hospital",
+          "WebSite"
+        ],
+        "BreadcrumbList",
+        "WebPage",
+        "Person"
+      ]
+    },
+    {
+      "path": "/doctors/dasun-mathugamage",
+      "title": "Dr. Dasun Mathugamage – Ophthalmologist | Gomez Hospital",
+      "description": "Consult with Dr. Dasun Mathugamage, specialist Ophthalmologist at Gomez Hospital Avissawella. View consultation details and book channeling appointments.",
+      "canonical": "https://gomezhospital.com/doctors/dasun-mathugamage",
+      "h1Count": 1,
+      "htmlBytes": 76078,
+      "schemas": [
+        [
+          "Hospital",
+          "WebSite"
+        ],
+        "BreadcrumbList",
+        "WebPage",
+        "Person"
+      ]
+    },
+    {
+      "path": "/doctors/hilary-fernando",
+      "title": "Dr. Hilary Fernando – Urological Surgeon | Gomez Hospital",
+      "description": "Consult with Dr. Hilary Fernando, specialist Urological Surgeon at Gomez Hospital Avissawella. View consultation details and book channeling appointments.",
+      "canonical": "https://gomezhospital.com/doctors/hilary-fernando",
+      "h1Count": 1,
+      "htmlBytes": 76073,
+      "schemas": [
+        [
+          "Hospital",
+          "WebSite"
+        ],
+        "BreadcrumbList",
+        "WebPage",
+        "Person"
+      ]
+    }
+  ]
+}

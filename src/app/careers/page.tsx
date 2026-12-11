@@ -4,7 +4,6 @@ import {
   Stethoscope,
   Activity,
   TestTubes,
-  Pill,
   Users2,
   Briefcase,
   Mail,

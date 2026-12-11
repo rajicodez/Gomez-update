@@ -1,0 +1,147 @@
+{
+  "date": "2026-12-11",
+  "branch": "update-1.7",
+  "head": "117d39055e30f74ff334e43aa138aee3e82d59bc",
+  "lint": {
+    "command": "npm run lint -- --max-warnings=0",
+    "passed": true,
+    "errors": 0,
+    "warnings": 0
+  },
+  "typescript": {
+    "command": "node node_modules/typescript/bin/tsc --noEmit --incremental false",
+    "passed": true
+  },
+  "build": {
+    "command": "npm run build",
+    "passed": true,
+    "network": "Existing Google Fonts downloads permitted"
+  },
+  "seoAudit": {
+    "passed": true,
+    "publicPages": 52,
+    "internalLinks": 86,
+    "doctorProfiles": 32,
+    "packages": 9,
+    "redirects": 8,
+    "contactSafeguard": true
+  },
+  "dataVerification": {
+    "passed": true,
+    "preservedRecordSets": 10,
+    "doctors": 32,
+    "hanwellaSpecialists": 31,
+    "searchChecks": 126,
+    "specialtyFilters": 4,
+    "privacyChecks": 4,
+    "heroPreserved": true
+  },
+  "browser": {
+    "passed": true,
+    "viewportChecks": 104,
+    "publicRoutes": 52,
+    "widths": [
+      1440,
+      390
+    ],
+    "failures": 0,
+    "searches": [
+      {
+        "terms": [
+          "Awissawella",
+          "Avissawella",
+          "AWISSAWELLA BASE HOSPITAL",
+          "avissawella base hospital"
+        ],
+        "resultsEach": 21
+      },
+      {
+        "terms": [
+          "ENT",
+          "ENT Specialist"
+        ],
+        "doctor": "Dr. Thimali Kiriella",
+        "resultsEach": 1
+      }
+    ],
+    "entFilterPreserved": true,
+    "hanwellaAffiliationSearches": 4,
+    "contact": {
+      "submitEnabled": false,
+      "afterEnterPath": "/contact",
+      "successClaims": 0,
+      "testInput": "Synthetic local validation text only"
+    },
+    "appointment": {
+      "opens": true,
+      "focusContained": true,
+      "reverseTabWrap": true,
+      "forwardTabWrap": true,
+      "escapeCloses": true,
+      "focusRestored": true
+    },
+    "consoleErrors": 0
+  },
+  "performance": {
+    "pageSpeedHttpStatus": 429,
+    "scores": null,
+    "lighthouseRunnerAvailable": false,
+    "sourceImagesModified": false,
+    "pixelIdenticalPngCandidates": 3
+  },
+  "preservation": {
+    "existingFilesReviewed": 31,
+    "unchangedExistingFiles": [
+      "next.config.ts",
+      "src/app/about/page.tsx",
+      "src/app/branches/[slug]/page.tsx",
+      "src/app/doctors/[slug]/page.tsx",
+      "src/app/doctors/page.tsx",
+      "src/app/health-packages/[id]/page.tsx",
+      "src/app/layout.tsx",
+      "src/app/page.tsx",
+      "src/app/promotion/page.tsx",
+      "src/components/BookingButton.tsx",
+      "src/components/BranchDoctorTable.tsx",
+      "src/components/DoctorList.tsx",
+      "src/components/EventCard.tsx",
+      "src/components/Footer.tsx",
+      "src/components/Header.tsx",
+      "src/components/JsonLd.tsx",
+      "src/components/PromotionGroups.tsx",
+      "src/components/home/Hero.tsx",
+      "src/components/home/QuickActions.tsx",
+      "src/components/home/ServicesPreview.tsx",
+      "docs/seo-baseline.json",
+      "docs/seo-schema-validation.json",
+      "docs/seo-validation-summary.json",
+      "src/components/PrivacyAnalytics.tsx",
+      "src/lib/analytics-privacy.ts"
+    ],
+    "necessaryChangedExistingFiles": [
+      "scripts/audit-seo.mjs",
+      "src/app/contact/page.tsx",
+      "src/components/ContactForm.tsx",
+      "docs/SEO-AUDIT-REPORT.md",
+      "docs/seo-verification-results.json",
+      "scripts/verify-seo-data.mjs"
+    ],
+    "unexpectedChanges": [],
+    "heroSha256": "7e8aec09159905837490b25cd57b50396b949a4304525bddfb1567afaa5db49b"
+  },
+  "deployment": {
+    "approved": false,
+    "performed": false,
+    "onlineFormDeliveryConfigured": false,
+    "credentialsAdded": false,
+    "commitCreated": false,
+    "pushed": false,
+    "newBranch": false
+  },
+  "remaining": [
+    "Owner business/medical confirmations",
+    "Online delivery option/configuration approval before enabling form",
+    "Privacy/account/hosting review",
+    "Post-deployment indexing and actual performance measurements"
+  ]
+}

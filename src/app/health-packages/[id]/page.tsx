@@ -1,11 +1,11 @@
-import { BreadcrumbJsonLd } from "@/components/JsonLd";
+import { BreadcrumbJsonLd, JsonLd } from "@/components/JsonLd";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Check, Calendar, Phone } from "lucide-react";
 import { healthPackages } from "@/data/packages";
 import { site } from "@/data/site";
 import { BookingButton } from "@/components/BookingButton";
-import { createPageMetadata } from "@/lib/seo";
+import { canonicalUrl, createPageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return healthPackages.map((p) => ({ id: p.id }));
@@ -33,6 +33,14 @@ export default async function PackageDetailPage({
 
   return (
     <>
+      <JsonLd data={{
+        "@context": "https://schema.org", "@type": "Service",
+        "@id": canonicalUrl(`/health-packages/${pkg.id}`) + "#package",
+        url: canonicalUrl(`/health-packages/${pkg.id}`),
+        name: `${pkg.title} – ${pkg.subtitle}`, description: pkg.ideal,
+        serviceType: "Health checkup",
+        provider: { "@id": canonicalUrl("/") + "#hospital" },
+      }} />
       <BreadcrumbJsonLd items={[
         { name: "Health Packages", path: "/health-packages" },
         { name: pkg.title, path: `/health-packages/${pkg.id}` },
@@ -92,7 +100,7 @@ export default async function PackageDetailPage({
           </div>
 
           <div className="bg-primary text-white rounded-2xl p-8 text-center">
-            <h3 className="text-2xl font-bold mb-2">Book This Package</h3>
+            <h2 className="text-2xl font-bold mb-2">Book This Package</h2>
             <p className="text-white/80 mb-6">
               Visit our laboratory or call us to schedule your health checkup.
             </p>

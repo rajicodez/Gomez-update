@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-11",
+  "environment": "production build before SEO edits; Google Fonts downloaded with network permission",
+  "doctorLayouts": [
+    {
+      "width": 1440,
+      "columns": 3,
+      "cards": 32,
+      "overflow": false,
+      "unlabelledControls": 2
+    },
+    {
+      "width": 768,
+      "columns": 2,
+      "cards": 32,
+      "overflow": false,
+      "unlabelledControls": 2
+    },
+    {
+      "width": 390,
+      "columns": 1,
+      "cards": 32,
+      "overflow": false,
+      "unlabelledControls": 2
+    }
+  ],
+  "lint": {
+    "errors": 2,
+    "warnings": 2
+  },
+  "pages": [
+    {
+      "route": "/",
+      "htmlBytes": 170292,
+      "scriptSources": [
+        "/_next/static/chunks/0pqt~8bl3ukh4.js",
+        "/_next/static/chunks/0imr3j_iy8.ac.js",
+        "/_next/static/chunks/10u3y4bw1ayzs.js",
+        "/_next/static/chunks/turbopack-08pgspp2lzydl.js",
+        "/_next/static/chunks/0wgkpoc1xz60c.js",
+        "/_next/static/chunks/0d3shmwh5_nmn.js",
+        "/_next/static/chunks/15pj2re4~cc.i.js",
+        "/_next/static/chunks/03~yq9q893hmn.js",
+        "/_next/static/chunks/0zetq6gxfaum9.js"
+      ],
+      "labelledControls": 0
+    },
+    {
+      "route": "doctors",
+      "htmlBytes": 192170,
+      "scriptSources": [
+        "/_next/static/chunks/0pqt~8bl3ukh4.js",
+        "/_next/static/chunks/0imr3j_iy8.ac.js",
+        "/_next/static/chunks/10u3y4bw1ayzs.js",
+        "/_next/static/chunks/turbopack-08pgspp2lzydl.js",
+        "/_next/static/chunks/0wgkpoc1xz60c.js",
+        "/_next/static/chunks/0d3shmwh5_nmn.js",
+        "/_next/static/chunks/14nggg0_z2z~~.js",
+        "/_next/static/chunks/03~yq9q893hmn.js",
+        "/_next/static/chunks/0zetq6gxfaum9.js"
+      ],
+      "labelledControls": 0
+    },
+    {
+      "route": "branches/hanwella",
+      "htmlBytes": 110294,
+      "scriptSources": [
+        "/_next/static/chunks/0pqt~8bl3ukh4.js",
+        "/_next/static/chunks/0imr3j_iy8.ac.js",
+        "/_next/static/chunks/10u3y4bw1ayzs.js",
+        "/_next/static/chunks/turbopack-08pgspp2lzydl.js",
+        "/_next/static/chunks/0wgkpoc1xz60c.js",
+        "/_next/static/chunks/0d3shmwh5_nmn.js",
+        "/_next/static/chunks/0r6xh-wy705n2.js",
+        "/_next/static/chunks/03~yq9q893hmn.js",
+        "/_next/static/chunks/0zetq6gxfaum9.js"
+      ],
+      "labelledControls": 0
+    }
+  ]
+}

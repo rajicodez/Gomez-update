@@ -32,7 +32,7 @@ export default function PromotionPage() {
       <section className="pb-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <h2 className="sr-only">Discounts by service</h2>
-          <PromotionGroups />
+          <PromotionGroups headingLevel="h2" />
         </div>
       </section>
     </>

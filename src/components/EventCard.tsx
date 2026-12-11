@@ -23,9 +23,9 @@ export function EventCard({ event }: Props) {
         </span>
       </div>
       <div className="p-6">
-        <h3 className="text-lg font-bold text-primary leading-snug group-hover:text-primary-dark transition-colors">
+        <h2 className="text-lg font-bold text-primary leading-snug group-hover:text-primary-dark transition-colors">
           {event.title}
-        </h3>
+        </h2>
         <p className="mt-2 text-sm text-slate-600 leading-relaxed line-clamp-3">
           {event.description}
         </p>

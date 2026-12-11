@@ -79,13 +79,6 @@ export const doctors: Doctor[] = [
     clinicDays: "Daily",
   },
   {
-    name: "Dr. Rashanthie Perera",
-    specialty: "VOG Specialist",
-    hospital: "Avissawella Base Hospital",
-    gender: "female",
-    clinicDays: "Monday, Wednesday, Friday, Sunday",
-  },
-  {
     name: "Dr. Prasanna Liyanage",
     specialty: "Pediatrician",
     hospital: "Avissawella Base Hospital",
@@ -110,12 +103,6 @@ export const doctors: Doctor[] = [
     clinicDays: "Weekdays, Saturday, Sunday",
   },
   {
-    name: "Dr. Ajith Dissanayake",
-    specialty: "Cardiologist",
-    hospital: "Avissawella Base Hospital",
-    clinicDays: "Weekdays, Saturday",
-  },
-  {
     name: "Dr. Shakthiraj",
     specialty: "Cardiologist",
     hospital: "Avissawella Base Hospital",
@@ -126,13 +113,6 @@ export const doctors: Doctor[] = [
     specialty: "Rheumatologist",
     hospital: "Avissawella Base Hospital",
     clinicDays: "Weekdays",
-  },
-  {
-    name: "Dr. Poorna Weerasinghe",
-    specialty: "Dermatologist",
-    hospital: "Avissawella Base Hospital",
-    gender: "female",
-    clinicDays: "Monday, Wednesday, Friday",
   },
   {
     name: "Dr. V.G. Abeywickrama",
@@ -196,13 +176,6 @@ export const doctors: Doctor[] = [
     specialty: "Facio-maxillary Surgeon",
     hospital: "Avissawella Base Hospital",
     clinicDays: "Weekdays",
-  },
-  {
-    name: "Dr. Heshani De Silva",
-    specialty: "Pulmonologist",
-    hospital: "Avissawella Base Hospital",
-    gender: "female",
-    clinicDays: "Tuesday, Thursday",
   },
   {
     name: "Dr. Madushankha Rathnayake",
@@ -303,6 +276,7 @@ export function normalizeSearch(value: string): string {
   const cleaned = value
     .toLowerCase()
     .replace(/[.,\-_/]/g, " ")
+    .replace(/\bawissawella\b/g, "avissawella")
     .replace(/\s+/g, " ")
     .trim();
 

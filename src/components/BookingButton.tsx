@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Phone, X, MessageCircle, Calendar, Clock3 } from "lucide-react";
 import { site } from "@/data/site";
@@ -12,18 +12,35 @@ type Props = {
 
 export function BookingButton({ children, className }: Props) {
   const [open, setOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const dialogRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  useEffect(() => {
+    if (!open) return;
+    const previousFocus = document.activeElement;
+    dialogRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
+      if (e.key === "Tab") {
+        const controls = dialogRef.current?.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex="0"]'
+        );
+        if (!controls?.length) return;
+        const first = controls[0];
+        const last = controls[controls.length - 1];
+        if (e.shiftKey && (document.activeElement === first || document.activeElement === dialogRef.current)) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
-    if (open) window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      if (previousFocus instanceof HTMLElement) previousFocus.focus();
+    };
   }, [open]);
 
   useEffect(() => {
@@ -41,6 +58,11 @@ export function BookingButton({ children, className }: Props) {
       onClick={() => setOpen(false)}
     >
       <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Book an Appointment"
+        tabIndex={-1}
         className="relative bg-white rounded-3xl shadow-2xl max-w-md w-full overflow-hidden my-auto"
         onClick={(e) => e.stopPropagation()}
       >
@@ -125,6 +147,8 @@ export function BookingButton({ children, className }: Props) {
     <>
       <button
         type="button"
+        aria-haspopup="dialog"
+        aria-expanded={open}
         onClick={() => setOpen(true)}
         className={className}
         suppressHydrationWarning
@@ -132,7 +156,7 @@ export function BookingButton({ children, className }: Props) {
         {children}
       </button>
 
-      {open && mounted && createPortal(modal, document.body)}
+      {open && createPortal(modal, document.body)}
     </>
   );
 }

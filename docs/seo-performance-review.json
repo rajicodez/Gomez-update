@@ -1,0 +1,9 @@
+{
+  "url": "https://gomezhospital.com/",
+  "strategy": "mobile",
+  "httpStatus": 429,
+  "error": "Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of service 'pagespeedonline.googleapis.com' for consumer 'project_number:583797351490'.",
+  "scores": null,
+  "fieldData": null,
+  "note": "Live production measurement attempt; local changes have not been deployed. No scores inferred from failed requests."
+}

@@ -25,7 +25,9 @@ export default function DoctorsPage() {
         data={{
           "@context": "https://schema.org",
           "@type": "ItemList",
+          "@id": canonicalUrl("/doctors") + "#directory",
           name: "Gomez Hospital specialist doctors",
+          numberOfItems: doctors.length,
           itemListElement: doctors.map((doctor, index) => {
             const slug = getDoctorSlug(doctor);
             const doctorUrl = canonicalUrl(`/doctors/${slug}`);

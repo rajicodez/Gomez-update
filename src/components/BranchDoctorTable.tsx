@@ -31,6 +31,7 @@ export function BranchDoctorTable({ doctors }: { doctors: BranchDoctor[] }) {
         <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted" />
         <input
           type="text"
+          aria-label="Search visiting specialists by name, specialty or hospital"
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder="Search by name, specialty, or hospital..."
@@ -48,9 +49,9 @@ export function BranchDoctorTable({ doctors }: { doctors: BranchDoctor[] }) {
           <table className="w-full text-sm">
             <thead>
               <tr className="bg-surface text-primary">
-                <th className="text-left px-5 py-3 font-semibold">Specialty</th>
-                <th className="text-left px-5 py-3 font-semibold">Doctor Name</th>
-                <th className="text-left px-5 py-3 font-semibold">Hospital</th>
+                <th scope="col" className="text-left px-5 py-3 font-semibold">Specialty</th>
+                <th scope="col" className="text-left px-5 py-3 font-semibold">Doctor Name</th>
+                <th scope="col" className="text-left px-5 py-3 font-semibold">Hospital</th>
               </tr>
             </thead>
             <tbody>

@@ -2,16 +2,38 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   trailingSlash: false,
+  async headers() {
+    return ["q", "specialty"].map((key) => ({
+      source: "/doctors",
+      has: [{ type: "query" as const, key }],
+      headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }],
+    }));
+  },
   async redirects() {
     return [
       {
         source: "/doctors/rashanthi-perera",
-        destination: "/doctors/rashanthie-perera",
+        destination: "/branches/hanwella#visiting-specialists",
         permanent: true,
       },
       {
-        source: "/doctors/sanjaya-walawe-nayaka",
-        destination: "/doctors/sanjaya-walawenayaka",
+        source: "/doctors/rashanthie-perera",
+        destination: "/branches/hanwella#visiting-specialists",
+        permanent: true,
+      },
+      {
+        source: "/doctors/poorna-weerasinghe",
+        destination: "/branches/hanwella#visiting-specialists",
+        permanent: true,
+      },
+      {
+        source: "/doctors/heshani-de-silva",
+        destination: "/branches/hanwella#visiting-specialists",
+        permanent: true,
+      },
+      {
+        source: "/doctors/ajith-dissanayake",
+        destination: "/branches/hanwella#visiting-specialists",
         permanent: true,
       },
       {

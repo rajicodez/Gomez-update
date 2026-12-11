@@ -1,31 +1,16 @@
 "use client";
 
-import { useState } from "react";
-import { Send, CheckCircle } from "lucide-react";
+import { Send } from "lucide-react";
 
 export function ContactForm() {
-  const [sent, setSent] = useState(false);
-
-  if (sent) {
-    return (
-      <div className="text-center py-10">
-        <div className="w-16 h-16 rounded-full bg-success/10 text-success flex items-center justify-center mx-auto mb-4">
-          <CheckCircle size={32} />
-        </div>
-        <h3 className="font-bold text-primary text-xl mb-2">Message Sent</h3>
-        <p className="text-muted">Thank you. We&apos;ll get back to you within 24 hours.</p>
-      </div>
-    );
-  }
-
   const inputClass =
     "w-full px-4 py-3 rounded-xl border border-border bg-white focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/20";
 
   return (
     <form
+      aria-describedby="contact-delivery-notice"
       onSubmit={(e) => {
         e.preventDefault();
-        setSent(true);
       }}
       className="space-y-4"
     >
@@ -34,6 +19,8 @@ export function ContactForm() {
           required
           type="text"
           name="name"
+          aria-label="Your name (required)"
+          autoComplete="name"
           placeholder="Your Name *"
           className={inputClass}
           suppressHydrationWarning
@@ -42,6 +29,8 @@ export function ContactForm() {
           required
           type="tel"
           name="phone"
+          aria-label="Phone number (required)"
+          autoComplete="tel"
           placeholder="Phone Number *"
           className={inputClass}
           suppressHydrationWarning
@@ -50,6 +39,8 @@ export function ContactForm() {
       <input
         type="email"
         name="email"
+        aria-label="Email address"
+        autoComplete="email"
         placeholder="Email Address"
         className={inputClass}
         suppressHydrationWarning
@@ -57,6 +48,7 @@ export function ContactForm() {
       <input
         type="text"
         name="subject"
+        aria-label="Subject"
         placeholder="Subject"
         className={inputClass}
         suppressHydrationWarning
@@ -64,6 +56,7 @@ export function ContactForm() {
       <textarea
         required
         name="message"
+        aria-label="Your message (required)"
         rows={5}
         placeholder="Your Message *"
         className={`${inputClass} resize-none`}
@@ -71,10 +64,12 @@ export function ContactForm() {
       />
       <button
         type="submit"
+        disabled
+        aria-label="Online message delivery unavailable"
         className="w-full inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-white font-semibold py-3 rounded-full"
         suppressHydrationWarning
       >
-        <Send size={18} /> Send Message
+        <Send size={18} /> Online messaging unavailable
       </button>
     </form>
   );
