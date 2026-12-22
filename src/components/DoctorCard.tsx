@@ -76,6 +76,7 @@ export function DoctorCard({ doctor: d, index }: Props) {
         <div className="pt-3 flex items-center justify-between gap-3 border-t border-border/60">
           <Link
             href={`/doctors/${slug}`}
+            aria-label={`View profile for ${d.name}`}
             className="text-xs font-semibold text-accent hover:text-accent-2 transition-colors inline-flex items-center gap-1 focus-visible:outline-none focus-visible:underline"
           >
             <span>View Profile</span>

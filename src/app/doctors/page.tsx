@@ -18,14 +18,19 @@ export const metadata = createPageMetadata({
 });
 
 export default function DoctorsPage() {
+  const directoryId = canonicalUrl("/doctors") + "#directory";
+  const hospitalId = canonicalUrl("/") + "#hospital";
   return (
     <>
-      <BreadcrumbJsonLd items={[{ name: "Doctors", path: "/doctors" }]} />
+      <BreadcrumbJsonLd
+        items={[{ name: "Doctors", path: "/doctors" }]}
+        mainEntityId={directoryId}
+      />
       <JsonLd
         data={{
           "@context": "https://schema.org",
           "@type": "ItemList",
-          "@id": canonicalUrl("/doctors") + "#directory",
+          "@id": directoryId,
           name: "Gomez Hospital specialist doctors",
           numberOfItems: doctors.length,
           itemListElement: doctors.map((doctor, index) => {
@@ -42,6 +47,7 @@ export default function DoctorsPage() {
                 name: doctor.name,
                 url: doctorUrl,
                 jobTitle: getSpecialtyDisplayName(doctor.specialty),
+                workLocation: { "@id": hospitalId },
                 ...(hasConfirmed
                   ? {
                       affiliation: {

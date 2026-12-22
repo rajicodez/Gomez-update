@@ -1,5 +1,6 @@
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
 import Image from "next/image";
+import Link from "next/link";
 import { Eye, Target, User } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { createPageMetadata } from "@/lib/seo";
@@ -149,7 +150,18 @@ export default function AboutPage() {
                   )}
                 </div>
                 <div className="p-5 text-center">
-                  <h3 className="font-bold text-primary">{d.name}</h3>
+                  <h3 className="font-bold text-primary">
+                    {d.name === "Dr. Sandamali Weerasinghe" ? (
+                      <Link
+                        href="/doctors/sandamali-weerasinghe"
+                        className="hover:text-accent transition-colors"
+                      >
+                        {d.name}
+                      </Link>
+                    ) : (
+                      d.name
+                    )}
+                  </h3>
                   {d.role && (
                     <p className="text-base font-semibold text-accent mt-1.5">{d.role}</p>
                   )}

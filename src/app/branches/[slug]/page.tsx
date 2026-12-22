@@ -1,5 +1,6 @@
 import { BreadcrumbJsonLd, JsonLd } from "@/components/JsonLd";
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { 
   MapPin, Phone, Clock, FlaskConical,
@@ -9,6 +10,7 @@ import { PageHero } from "@/components/PageHero";
 import { BranchDoctorTable } from "@/components/BranchDoctorTable";
 import { branches } from "@/data/branches";
 import { getDoctorSlug } from "@/data/doctors";
+import { isEligibleBranchDoctorProfile } from "@/lib/doctor-profiles";
 import { canonicalUrl, createPageMetadata } from "@/lib/seo";
 
 const hanwellaServices = [
@@ -57,9 +59,19 @@ export default async function BranchPage({ params }: { params: Promise<{ slug: s
   const branch = branches.find((b) => b.slug === slug);
   if (!branch) notFound();
 
+  const profilePaths: Record<string, string> = {};
+  for (const doctor of branch.doctors) {
+    if (isEligibleBranchDoctorProfile(branch, doctor)) {
+      profilePaths[doctor.name] = `/branches/${branch.slug}/doctors/${getDoctorSlug(doctor.name)}`;
+    }
+  }
+
   return (
     <>
-      <BreadcrumbJsonLd items={[{ name: branch.name, path: `/branches/${branch.slug}` }]} />
+      <BreadcrumbJsonLd
+        items={[{ name: branch.name, path: `/branches/${branch.slug}` }]}
+        mainEntityId={canonicalUrl(`/branches/${branch.slug}`) + "#clinic"}
+      />
       <JsonLd data={{
         "@context": "https://schema.org", "@type": "MedicalClinic",
         "@id": canonicalUrl(`/branches/${branch.slug}`) + "#clinic",
@@ -77,20 +89,28 @@ export default async function BranchPage({ params }: { params: Promise<{ slug: s
         "@id": canonicalUrl(`/branches/${branch.slug}`) + "#visiting-specialists",
         name: `${branch.shortName} Visiting Specialists`,
         numberOfItems: branch.doctors.length,
-        itemListElement: branch.doctors.map((doctor, index) => ({
-          "@type": "ListItem",
-          position: index + 1,
-          item: {
-            "@type": "Person",
-            "@id": canonicalUrl(`/branches/${branch.slug}`) + `#specialist-${getDoctorSlug(doctor.name)}`,
-            name: doctor.name,
-            jobTitle: doctor.specialty,
-            workLocation: { "@id": canonicalUrl(`/branches/${branch.slug}`) + "#clinic" },
-            ...(/hospital|\bDGH\b/i.test(doctor.hospital) ? {
-              affiliation: { "@type": "Hospital", name: doctor.hospital },
-            } : {}),
-          },
-        })),
+        itemListElement: branch.doctors.map((doctor, index) => {
+          const profilePath = profilePaths[doctor.name];
+          const profileUrl = profilePath ? canonicalUrl(profilePath) : undefined;
+          return {
+            "@type": "ListItem",
+            position: index + 1,
+            ...(profileUrl ? { url: profileUrl } : {}),
+            item: {
+              "@type": "Person",
+              "@id": profileUrl
+                ? `${profileUrl}#doctor`
+                : canonicalUrl(`/branches/${branch.slug}`) + `#specialist-${getDoctorSlug(doctor.name)}`,
+              name: doctor.name,
+              ...(profileUrl ? { url: profileUrl } : {}),
+              jobTitle: doctor.specialty,
+              workLocation: { "@id": canonicalUrl(`/branches/${branch.slug}`) + "#clinic" },
+              ...(/hospital|\bDGH\b/i.test(doctor.hospital) ? {
+                affiliation: { "@type": "Hospital", name: doctor.hospital },
+              } : {}),
+            },
+          };
+        }),
       }} />
       <PageHero
         eyebrow="Branch"
@@ -152,6 +172,14 @@ export default async function BranchPage({ params }: { params: Promise<{ slug: s
                       <Phone size={16} /> {p}
                     </a>
                   ))}
+                </div>
+                <div className="mt-4 pt-4 border-t border-border flex flex-wrap gap-3 text-xs font-medium">
+                  <Link href="/collecting-centers" className="text-accent hover:underline">
+                    Sample Collection Centers &rarr;
+                  </Link>
+                  <Link href="/contact" className="text-primary hover:text-accent hover:underline">
+                    Main Hospital Contact &rarr;
+                  </Link>
                 </div>
               </div>
 
@@ -215,7 +243,7 @@ export default async function BranchPage({ params }: { params: Promise<{ slug: s
               <p className="text-muted mb-6">
                 {branch.doctors.length} specialists visit this branch. Search to find your doctor.
               </p>
-              <BranchDoctorTable doctors={branch.doctors} />
+              <BranchDoctorTable doctors={branch.doctors} profilePaths={profilePaths} />
             </div>
           </div>
         </div>

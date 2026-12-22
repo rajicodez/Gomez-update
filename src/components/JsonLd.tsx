@@ -6,9 +6,10 @@ export function JsonLd({ data }: { data: Record<string, unknown> }) {
   }} />;
 }
 
-export function BreadcrumbJsonLd({ items, pageType = "WebPage" }: {
+export function BreadcrumbJsonLd({ items, pageType = "WebPage", mainEntityId }: {
   items: { name: string; path: string }[];
   pageType?: "WebPage" | "AboutPage" | "ContactPage";
+  mainEntityId?: string;
 }) {
   const page = items[items.length - 1];
   const url = canonicalUrl(page.path);
@@ -25,5 +26,6 @@ export function BreadcrumbJsonLd({ items, pageType = "WebPage" }: {
     isPartOf: { "@id": canonicalUrl("/") + "#website" },
     publisher: { "@id": canonicalUrl("/") + "#hospital" },
     breadcrumb: { "@id": url + "#breadcrumb" },
+    ...(mainEntityId ? { mainEntity: { "@id": mainEntityId } } : {}),
   }} /></>;
 }

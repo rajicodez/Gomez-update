@@ -135,9 +135,23 @@ export function DoctorList({ doctors, specialties }: Props) {
             onFocus={() => setShowDropdown(true)}
             onKeyDown={handleKeyDown}
             placeholder="Search by name, specialty or hospital..."
-            className="w-full pl-11 pr-4 py-3 rounded-full border border-border bg-white focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/20"
+            className="w-full pl-11 pr-10 py-3 rounded-full border border-border bg-white focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/20"
             suppressHydrationWarning
           />
+          {query !== "" && (
+            <button
+              type="button"
+              aria-label="Clear doctor search"
+              onClick={() => {
+                setQuery("");
+                setActiveIndex(-1);
+                setShowDropdown(false);
+              }}
+              className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-full text-muted hover:text-primary hover:bg-surface transition-colors"
+            >
+              <X size={16} />
+            </button>
+          )}
           
           {showDropdown && query.trim() !== "" && (
             <div className="absolute top-full mt-2 left-0 w-full bg-white border border-border rounded-2xl shadow-xl z-50 overflow-hidden py-2">

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect, useMemo } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   Search,
@@ -158,9 +159,17 @@ export function QuickActions() {
                 Search
               </button>
             </form>
-            <div className="text-[11px] text-muted mt-2 flex items-center gap-2">
-              <Calendar size={12} />
-              Find the right specialist from our team of 40+ consultant doctors.
+            <div className="text-[11px] text-muted mt-2 flex flex-wrap items-center justify-between gap-2">
+              <span className="flex items-center gap-2">
+                <Calendar size={12} />
+                Find the right specialist from our team of 40+ consultant doctors.
+              </span>
+              <Link
+                href="/doctors"
+                className="font-semibold text-accent hover:text-primary transition-colors"
+              >
+                Browse All Specialists &rarr;
+              </Link>
             </div>
           </div>
 

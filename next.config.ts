@@ -3,37 +3,47 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   trailingSlash: false,
   async headers() {
-    return ["q", "specialty"].map((key) => ({
-      source: "/doctors",
-      has: [{ type: "query" as const, key }],
-      headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }],
-    }));
+    return [
+      {
+        source: "/(.*)",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+        ],
+      },
+      ...["q", "specialty"].map((key) => ({
+        source: "/doctors",
+        has: [{ type: "query" as const, key }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }],
+      })),
+    ];
   },
   async redirects() {
     return [
       {
         source: "/doctors/rashanthi-perera",
-        destination: "/branches/hanwella#visiting-specialists",
+        destination: "/branches/hanwella/doctors/rashanthi-perera",
         permanent: true,
       },
       {
         source: "/doctors/rashanthie-perera",
-        destination: "/branches/hanwella#visiting-specialists",
+        destination: "/branches/hanwella/doctors/rashanthi-perera",
         permanent: true,
       },
       {
         source: "/doctors/poorna-weerasinghe",
-        destination: "/branches/hanwella#visiting-specialists",
+        destination: "/branches/hanwella/doctors/poorna-weerasinghe",
         permanent: true,
       },
       {
         source: "/doctors/heshani-de-silva",
-        destination: "/branches/hanwella#visiting-specialists",
+        destination: "/branches/hanwella/doctors/heshani-de-silva",
         permanent: true,
       },
       {
         source: "/doctors/ajith-dissanayake",
-        destination: "/branches/hanwella#visiting-specialists",
+        destination: "/branches/hanwella/doctors/ajith-dissanayake",
         permanent: true,
       },
       {
@@ -49,6 +59,11 @@ const nextConfig: NextConfig = {
       {
         source: "/doctors/tharaka-nanayakkara",
         destination: "/doctors/tharaka-s-nanayakkara",
+        permanent: true,
+      },
+      {
+        source: "/doctors/lilani-weerasekara",
+        destination: "/doctors/lilani-p-weerasekara",
         permanent: true,
       },
     ];
