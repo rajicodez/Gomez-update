@@ -31,20 +31,38 @@ export default async function PackageDetailPage({
   const pkg = healthPackages.find((p) => p.id === id);
   if (!pkg) notFound();
 
+  const packageEntityId = canonicalUrl(`/health-packages/${pkg.id}`) + "#package";
+  const relatedPackageLinks = [
+    { label: "Laboratory Services", href: "/services#laboratory-services" },
+    { label: "Diagnostic Imaging", href: "/services#diagnostic-imaging" },
+    { label: "Sample Collection Centers", href: "/collecting-centers" },
+    ...(pkg.id === "f" || pkg.id === "g"
+      ? [{ label: "Cardiologists", href: "/doctors?specialty=Cardiologist" }]
+      : pkg.id === "h" || pkg.id === "i"
+        ? [
+            { label: "Consultant Physicians", href: "/doctors?specialty=Consultant%20Physician" },
+            { label: "Ophthalmologists", href: "/doctors?specialty=Ophthalmologist" },
+          ]
+        : [{ label: "Browse Specialist Doctors", href: "/doctors" }]),
+  ];
+
   return (
     <>
       <JsonLd data={{
         "@context": "https://schema.org", "@type": "Service",
-        "@id": canonicalUrl(`/health-packages/${pkg.id}`) + "#package",
+        "@id": packageEntityId,
         url: canonicalUrl(`/health-packages/${pkg.id}`),
         name: `${pkg.title} – ${pkg.subtitle}`, description: pkg.ideal,
         serviceType: "Health checkup",
         provider: { "@id": canonicalUrl("/") + "#hospital" },
       }} />
-      <BreadcrumbJsonLd items={[
-        { name: "Health Packages", path: "/health-packages" },
-        { name: pkg.title, path: `/health-packages/${pkg.id}` },
-      ]} />
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Health Packages", path: "/health-packages" },
+          { name: pkg.title, path: `/health-packages/${pkg.id}` },
+        ]}
+        mainEntityId={packageEntityId}
+      />
       <section className="relative pt-16 lg:pt-20 pb-12 bg-gradient-to-br from-primary via-primary to-[#0d3055] text-white overflow-hidden">
         <div className="absolute inset-0 medical-pattern opacity-30" />
         <div className="relative max-w-5xl mx-auto px-4 sm:px-6">
@@ -96,6 +114,18 @@ export default async function PackageDetailPage({
                   <div className="text-sm font-sinhala text-muted mt-0.5">{t.si}</div>
                 </div>
               </div>
+            ))}
+          </div>
+
+          <div className="mb-10 flex flex-wrap gap-2 text-xs">
+            {relatedPackageLinks.map((rel) => (
+              <Link
+                key={rel.href}
+                href={rel.href}
+                className="inline-flex items-center px-3 py-1.5 rounded-full bg-surface hover:bg-accent-soft text-primary hover:text-accent border border-border transition-colors font-medium"
+              >
+                {rel.label} &rarr;
+              </Link>
             ))}
           </div>
 

@@ -21,10 +21,15 @@ export const SPECIALTY_ALIASES: Record<string, string> = {
   pediatrician: "Pediatrician",
   paediatrics: "Pediatrician",
   pediatrics: "Pediatrician",
+  child: "Pediatrician",
+  "child specialist": "Pediatrician",
   "chest physician": "Pulmonologist",
   pulmonologist: "Pulmonologist",
   pulmonology: "Pulmonologist",
   "chest doctor": "Pulmonologist",
+  "chest specialist": "Pulmonologist",
+  respiratory: "Pulmonologist",
+  lung: "Pulmonologist",
   surgeon: "General Surgeon",
   "general surgeon": "General Surgeon",
   surgery: "General Surgeon",
@@ -32,14 +37,90 @@ export const SPECIALTY_ALIASES: Record<string, string> = {
   "vog specialist": "VOG Specialist",
   gynecologist: "VOG Specialist",
   gynaecologist: "VOG Specialist",
+  gynecology: "VOG Specialist",
+  gynaecology: "VOG Specialist",
+  obstetrician: "VOG Specialist",
+  obstetrics: "VOG Specialist",
+  "obstetrician and gynaecologist": "VOG Specialist",
+  "obs & gyn": "VOG Specialist",
+  "obs gyn": "VOG Specialist",
+  obgyn: "VOG Specialist",
   orthopaedic: "Orthopedic Surgeon",
   "orthopaedic surgeon": "Orthopedic Surgeon",
   orthopedic: "Orthopedic Surgeon",
   "orthopedic surgeon": "Orthopedic Surgeon",
   orthopaedics: "Orthopedic Surgeon",
   orthopedics: "Orthopedic Surgeon",
+  bone: "Orthopedic Surgeon",
   dermatologist: "Dermatologist",
   dermatology: "Dermatologist",
+  skin: "Dermatologist",
+  "skin specialist": "Dermatologist",
+  cardiologist: "Cardiologist",
+  cardiology: "Cardiologist",
+  heart: "Cardiologist",
+  "heart specialist": "Cardiologist",
+  cardiac: "Cardiologist",
+  ent: "ENT Specialist",
+  "ent specialist": "ENT Specialist",
+  "ent surgeon": "ENT Specialist",
+  "ear nose throat": "ENT Specialist",
+  otolaryngologist: "ENT Specialist",
+  otolaryngology: "ENT Specialist",
+  ophthalmologist: "Ophthalmologist",
+  ophthalmology: "Ophthalmologist",
+  eye: "Ophthalmologist",
+  "eye surgeon": "Ophthalmologist",
+  "eye specialist": "Ophthalmologist",
+  orthodontist: "Orthodontist",
+  orthodontics: "Orthodontist",
+  dental: "Orthodontist",
+  dentist: "Orthodontist",
+  "facio maxillary": "Facio-maxillary Surgeon",
+  "facio maxillary surgeon": "Facio-maxillary Surgeon",
+  maxillofacial: "Facio-maxillary Surgeon",
+  "oral surgeon": "Facio-maxillary Surgeon",
+  psychiatrist: "Psychiatrist",
+  psychiatry: "Psychiatrist",
+  "mental health": "Psychiatrist",
+  neurologist: "Neurologist",
+  neurology: "Neurologist",
+  nerve: "Neurologist",
+  neurosurgeon: "Neurosurgeon",
+  neurosurgery: "Neurosurgeon",
+  "brain surgeon": "Neurosurgeon",
+  nephrologist: "Nephrologist",
+  nephrology: "Nephrologist",
+  kidney: "Nephrologist",
+  "kidney specialist": "Nephrologist",
+  oncologist: "Oncologist",
+  oncology: "Oncologist",
+  cancer: "Oncologist",
+  "cancer specialist": "Oncologist",
+  rheumatologist: "Rheumatologist",
+  rheumatology: "Rheumatologist",
+  arthritis: "Rheumatologist",
+  radiologist: "Radiologist (USS)",
+  radiology: "Radiologist (USS)",
+  ultrasound: "Radiologist (USS)",
+  uss: "Radiologist (USS)",
+  scan: "Radiologist (USS)",
+  urologist: "Urological Surgeon",
+  "urological surgeon": "Urological Surgeon",
+  urology: "Urological Surgeon",
+  venereologist: "Venereologist",
+  venereology: "Venereologist",
+  std: "Venereologist",
+  "consultant physician": "Consultant Physician",
+  physician: "Consultant Physician",
+  vp: "Consultant Physician",
+  "visiting physician": "Consultant Physician",
+  "internal medicine": "Consultant Physician",
+  "family doctor": "Family Doctor",
+  "family physician": "Family Doctor",
+  gp: "Family Doctor",
+  "general practitioner": "Family Doctor",
+  opd: "Family Doctor",
 };
 
 export function getSpecialtyDisplayName(specialty: string): string {
@@ -275,8 +356,12 @@ export function normalizeSearch(value: string): string {
   if (!value) return "";
   const cleaned = value
     .toLowerCase()
-    .replace(/[.,\-_/]/g, " ")
+    .replace(/[.,\-_/&()]/g, " ")
     .replace(/\bawissawella\b/g, "avissawella")
+    .replace(/\brashanthie\b/g, "rashanthi")
+    .replace(/\bliayanarchchi\b/g, "liyanarachchi")
+    .replace(/\bperaadeniy[a]?\b/g, "peradeniya")
+    .replace(/\bkaluthara\b/g, "kalutara")
     .replace(/\s+/g, " ")
     .trim();
 
@@ -300,6 +385,17 @@ export function normalizeSearch(value: string): string {
   }
 
   return result.join(" ");
+}
+
+function getSpecialtyAliasTerms(specialty: string): string[] {
+  const canonicalLower = specialty.toLowerCase();
+  const terms: string[] = [];
+  for (const [alias, canonical] of Object.entries(SPECIALTY_ALIASES)) {
+    if (canonical.toLowerCase() === canonicalLower) {
+      terms.push(alias);
+    }
+  }
+  return terms;
 }
 
 export function matchesDoctorSearch(doctor: Doctor, query: string): boolean {
@@ -335,11 +431,10 @@ export function matchesDoctorSearch(doctor: Doctor, query: string): boolean {
     return true;
   }
 
-  for (const [alias, canonical] of Object.entries(SPECIALTY_ALIASES)) {
-    if (canonical.toLowerCase() === docSpec.toLowerCase()) {
-      if (alias.includes(q) || q.includes(alias)) {
-        return true;
-      }
+  const aliasTerms = getSpecialtyAliasTerms(docSpec);
+  for (const alias of aliasTerms) {
+    if ((q.length >= 2 && alias.includes(q)) || q.includes(alias)) {
+      return true;
     }
   }
 
@@ -347,6 +442,38 @@ export function matchesDoctorSearch(doctor: Doctor, query: string): boolean {
   const docHosp = normalizeSearch(doctor.hospital);
   if (docHosp.includes(q)) {
     return true;
+  }
+
+  // 5. Combined multi-token intent matching (e.g. "Dr. Shakthiraj Cardiologist", "Thimali Avissawella")
+  if (qWords.length > 1) {
+    const identityTokens = [
+      ...nameWords,
+      ...normSpec.split(" "),
+      ...normDisplaySpec.split(" "),
+      ...aliasTerms.flatMap((alias) => alias.split(" ")),
+    ].filter(Boolean);
+    const hasIdentityOrSpecialtyToken = qWords.some((qw) =>
+      identityTokens.some(
+        (tok) => tok === qw || (qw.length >= 3 && (tok.startsWith(qw) || tok.includes(qw)))
+      )
+    );
+    if (hasIdentityOrSpecialtyToken) {
+      const combinedTokens = [
+        ...identityTokens,
+        ...docHosp.split(" "),
+        "gomez",
+        "avissawella",
+      ].filter(Boolean);
+      if (
+        qWords.every((qw) =>
+          combinedTokens.some(
+            (tok) => tok === qw || (qw.length >= 3 && (tok.startsWith(qw) || tok.includes(qw)))
+          )
+        )
+      ) {
+        return true;
+      }
+    }
   }
 
   return false;
@@ -436,15 +563,14 @@ export function getDoctorSuggestions(
         } else if (normDisplaySpec.includes(q) || normSpec.includes(q)) {
           score = 30;
         } else {
-          for (const [alias, canonical] of Object.entries(SPECIALTY_ALIASES)) {
-            if (canonical.toLowerCase() === docSpec.toLowerCase()) {
-              if (alias === q || alias.startsWith(q)) {
-                score = 30;
-                break;
-              } else if (alias.includes(q)) {
-                score = 25;
-                break;
-              }
+          const aliasTerms = getSpecialtyAliasTerms(docSpec);
+          for (const alias of aliasTerms) {
+            if (alias === q || alias.startsWith(q)) {
+              score = 30;
+              break;
+            } else if ((q.length >= 2 && alias.includes(q)) || q.includes(alias)) {
+              score = 25;
+              break;
             }
           }
         }
@@ -454,6 +580,40 @@ export function getDoctorSuggestions(
           const docHosp = normalizeSearch(doctor.hospital);
           if (docHosp.includes(q)) {
             score = 10;
+          }
+        }
+
+        // Combined multi-token intent match
+        if (score === -1 && qWords.length > 1) {
+          const docHosp = normalizeSearch(doctor.hospital);
+          const aliasTerms = getSpecialtyAliasTerms(docSpec);
+          const identityTokens = [
+            ...nameWords,
+            ...normSpec.split(" "),
+            ...normDisplaySpec.split(" "),
+            ...aliasTerms.flatMap((alias) => alias.split(" ")),
+          ].filter(Boolean);
+          const hasIdentityOrSpecialtyToken = qWords.some((qw) =>
+            identityTokens.some(
+              (tok) => tok === qw || (qw.length >= 3 && (tok.startsWith(qw) || tok.includes(qw)))
+            )
+          );
+          if (hasIdentityOrSpecialtyToken) {
+            const combinedTokens = [
+              ...identityTokens,
+              ...docHosp.split(" "),
+              "gomez",
+              "avissawella",
+            ].filter(Boolean);
+            if (
+              qWords.every((qw) =>
+                combinedTokens.some(
+                  (tok) => tok === qw || (qw.length >= 3 && (tok.startsWith(qw) || tok.includes(qw)))
+                )
+              )
+            ) {
+              score = 15;
+            }
           }
         }
       }
@@ -472,8 +632,10 @@ export function getDoctorSlug(doctorOrName: Doctor | string): string {
     .replace(/^Dr\.\s*|^Dr\s+/i, "")
     .toLowerCase()
     .replace(/\./g, "")
+    .replace(/[^a-z0-9\s-]/g, " ")
     .trim()
-    .replace(/\s+/g, "-");
+    .replace(/\s+/g, "-")
+    .replace(/-+/g, "-");
 }
 
 export function getDoctorBySlug(slug: string): Doctor | undefined {

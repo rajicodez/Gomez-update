@@ -39,6 +39,7 @@ export function Header() {
               <div key={link.label} className="relative group">
                 <button
                   type="button"
+                  aria-haspopup="true"
                   className="flex items-center gap-1 px-3 py-2 text-sm font-medium text-foreground/80 hover:text-accent hover:bg-surface transition-colors rounded-md"
                 >
                   {link.label}
@@ -81,6 +82,7 @@ export function Header() {
 
         <button
           aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
           className="lg:hidden p-2 rounded-md text-primary"
           onClick={() => setOpen((v) => !v)}
           suppressHydrationWarning

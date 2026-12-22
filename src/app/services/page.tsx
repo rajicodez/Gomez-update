@@ -3,8 +3,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { Check, UserRound, Phone } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
+import { getDoctorBySlug, getDoctorSlug } from "@/data/doctors";
 import { services } from "@/data/services";
-import { createPageMetadata } from "@/lib/seo";
+import { canonicalUrl, createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
   title: "Medical Services in Avissawella | Gomez Hospital",
@@ -13,12 +14,46 @@ export const metadata = createPageMetadata({
   path: "/services",
 });
 
+const serviceRelatedLinks: Record<string, { label: string; href: string }[]> = {
+  "opd-services": [
+    { label: "Family Doctor Profile", href: "/doctors/sandamali-weerasinghe" },
+    { label: "Book or Contact Hospital", href: "/contact" },
+  ],
+  "specialist-services": [
+    { label: "Browse All Specialist Doctors", href: "/doctors" },
+    { label: "Hanwella Visiting Specialists", href: "/branches/hanwella#visiting-specialists" },
+  ],
+  "operation-theatre": [
+    { label: "General Surgeons", href: "/doctors?specialty=General%20Surgeon" },
+    { label: "Orthopaedic Surgeons", href: "/doctors?specialty=Orthopedic%20Surgeon" },
+  ],
+  "maternity-care": [
+    { label: "VOG Specialists", href: "/doctors?specialty=VOG%20Specialist" },
+  ],
+  "fertility-services": [
+    { label: "VOG Specialists", href: "/doctors?specialty=VOG%20Specialist" },
+  ],
+  "diagnostic-imaging": [
+    { label: "Radiologists (USS)", href: "/doctors?specialty=Radiologist%20(USS)" },
+    { label: "Cardiologists (ECHO)", href: "/doctors?specialty=Cardiologist" },
+  ],
+  "laboratory-services": [
+    { label: "Sample Collection Centers", href: "/collecting-centers" },
+    { label: "Health Checkup Packages", href: "/health-packages" },
+  ],
+};
+
 export default function ServicesPage() {
+  const servicesListId = `${canonicalUrl("/services")}#services`;
   return (
     <>
-      <BreadcrumbJsonLd items={[{ name: "Services", path: "/services" }]} />
+      <BreadcrumbJsonLd
+        items={[{ name: "Services", path: "/services" }]}
+        mainEntityId={servicesListId}
+      />
       <JsonLd data={{
-        "@context": "https://schema.org", "@type": "ItemList", name: "Hospital services",
+        "@context": "https://schema.org", "@type": "ItemList", "@id": servicesListId, name: "Hospital services",
+        numberOfItems: services.length,
         itemListElement: services.map((service, index) => ({
           "@type": "ListItem", position: index + 1,
           item: {
@@ -73,15 +108,27 @@ export default function ServicesPage() {
                       Available Doctors
                     </h3>
                     <ul className="flex flex-wrap gap-2">
-                      {s.doctors.map((doctor) => (
-                        <li
-                          key={doctor}
-                          className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1.5 text-sm font-medium text-primary"
-                        >
-                          <UserRound size={14} className="text-accent shrink-0" />
-                          {doctor}
-                        </li>
-                      ))}
+                      {s.doctors.map((doctor) => {
+                        const matchedProfile = getDoctorBySlug(getDoctorSlug(doctor));
+                        return (
+                          <li key={doctor}>
+                            {matchedProfile ? (
+                              <Link
+                                href={`/doctors/${getDoctorSlug(matchedProfile)}`}
+                                className="inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-accent-soft/50 hover:bg-accent-soft px-3 py-1.5 text-sm font-semibold text-primary hover:text-accent transition-colors"
+                              >
+                                <UserRound size={14} className="text-accent shrink-0" />
+                                {doctor}
+                              </Link>
+                            ) : (
+                              <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1.5 text-sm font-medium text-primary">
+                                <UserRound size={14} className="text-accent shrink-0" />
+                                {doctor}
+                              </span>
+                            )}
+                          </li>
+                        );
+                      })}
                     </ul>
                   </div>
                 )}
@@ -128,6 +175,20 @@ export default function ServicesPage() {
                     );
                   })()}
                 </div>
+
+                {serviceRelatedLinks[s.slug] && (
+                  <div className="mt-4 flex flex-wrap gap-2 text-xs">
+                    {serviceRelatedLinks[s.slug].map((rel) => (
+                      <Link
+                        key={rel.href}
+                        href={rel.href}
+                        className="inline-flex items-center px-3 py-1.5 rounded-full bg-surface hover:bg-accent-soft text-primary hover:text-accent border border-border transition-colors font-medium"
+                      >
+                        {rel.label} &rarr;
+                      </Link>
+                    ))}
+                  </div>
+                )}
               </div>
             </article>
           ))}

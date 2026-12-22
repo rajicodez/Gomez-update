@@ -12,6 +12,8 @@ import {
   MapPin,
   Clock,
   ShieldCheck,
+  Info,
+  Users,
 } from "lucide-react";
 import { BreadcrumbJsonLd, JsonLd } from "@/components/JsonLd";
 import { BookingButton } from "@/components/BookingButton";
@@ -24,10 +26,18 @@ import {
   isConfirmedHospital,
   isConfirmedSchedule,
 } from "@/data/doctors";
+import {
+  formatDoctorRole,
+  getPeerDoctors,
+  getPluralSpecialtyLabel,
+  getRelatedLinksForSpecialty,
+  getSpecialtyInfoForDoctor,
+  isIndexableMainDoctor,
+} from "@/lib/doctor-profiles";
 import { canonicalUrl, createPageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
-  return doctors.map((doctor) => ({
+  return doctors.filter(isIndexableMainDoctor).map((doctor) => ({
     slug: getDoctorSlug(doctor),
   }));
 }
@@ -39,11 +49,15 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const doctor = getDoctorBySlug(slug);
-  if (!doctor) notFound();
+  if (!doctor || !isIndexableMainDoctor(doctor)) notFound();
 
   const displaySpecialty = getSpecialtyDisplayName(doctor.specialty);
-  const title = `${doctor.name} – ${displaySpecialty} | Gomez Hospital`;
-  const description = `Consult with ${doctor.name}, specialist ${displaySpecialty} at Gomez Hospital Avissawella. View consultation details and book channeling appointments.`;
+  const roleLabel = formatDoctorRole(doctor.specialty);
+  const hasConfirmedClinic = isConfirmedSchedule(doctor.clinicDays);
+  const title = `${doctor.name} – ${displaySpecialty} | Gomez Hospital Avissawella`;
+  const description = hasConfirmedClinic
+    ? `Find consultation days (${doctor.clinicDays}) and channeling details for ${doctor.name}, ${roleLabel} at Gomez Hospital Avissawella.`
+    : `Find consultation information and channeling details for ${doctor.name}, ${roleLabel} at Gomez Hospital Avissawella. Contact the hospital to confirm appointment availability.`;
 
   return createPageMetadata({
     title,
@@ -59,24 +73,34 @@ export default async function DoctorProfilePage({
 }) {
   const { slug } = await params;
   const doctor = getDoctorBySlug(slug);
-  if (!doctor) notFound();
+  if (!doctor || !isIndexableMainDoctor(doctor)) notFound();
 
   const displaySpecialty = getSpecialtyDisplayName(doctor.specialty);
+  const roleLabel = formatDoctorRole(doctor.specialty);
+  const pluralSpecialty = getPluralSpecialtyLabel(doctor.specialty);
   const hasConfirmedAffiliation = isConfirmedHospital(doctor.hospital);
   const hasConfirmedClinic = isConfirmedSchedule(doctor.clinicDays);
+  const specialtyInfo = getSpecialtyInfoForDoctor(doctor.specialty);
+  const relatedLinks = getRelatedLinksForSpecialty(doctor.specialty);
+  const peerDoctors = getPeerDoctors(doctor);
   const isFemale = doctor.gender === "female";
+  const profileUrl = canonicalUrl(`/doctors/${slug}`);
+  const doctorEntityId = `${profileUrl}#doctor`;
 
   const personJsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
-    "@id": `${canonicalUrl(`/doctors/${slug}`)}#doctor`,
+    "@id": doctorEntityId,
     name: doctor.name,
-    url: canonicalUrl(`/doctors/${slug}`),
+    url: profileUrl,
     jobTitle: displaySpecialty,
     description: [
-      `${doctor.name} is a ${displaySpecialty} channeling at Gomez Hospital Avissawella.`,
+      `${doctor.name} is a ${roleLabel} channeling at Gomez Hospital Avissawella.`,
       ...(doctor.credentials ?? []),
     ].join(" "),
+    workLocation: {
+      "@id": `${canonicalUrl("/")}#hospital`,
+    },
     ...(hasConfirmedAffiliation
       ? {
           affiliation: {
@@ -94,6 +118,7 @@ export default async function DoctorProfilePage({
           { name: "Doctors", path: "/doctors" },
           { name: doctor.name, path: `/doctors/${slug}` },
         ]}
+        mainEntityId={doctorEntityId}
       />
       <JsonLd data={personJsonLd} />
 
@@ -132,8 +157,7 @@ export default async function DoctorProfilePage({
                 {doctor.name}
               </h1>
               <p className="mt-3 text-base text-white/85 max-w-2xl leading-relaxed">
-                Specialist {displaySpecialty} available for channeled consultations at Gomez
-                Hospital in Avissawella.
+                {roleLabel} available for channeled consultations at Gomez Hospital in Avissawella.
               </p>
             </div>
           </div>
@@ -164,7 +188,7 @@ export default async function DoctorProfilePage({
                   {doctor.credentials && doctor.credentials.length > 0 && (
                     <div>
                       <h3 className="text-xs font-bold uppercase tracking-wider text-muted mb-2">
-                        Qualifications & Degrees
+                        Qualifications &amp; Registration
                       </h3>
                       <ul className="space-y-1.5">
                         {doctor.credentials.map((c) => (
@@ -208,7 +232,7 @@ export default async function DoctorProfilePage({
 
                 <div>
                   <h3 className="text-xs font-bold uppercase tracking-wider text-muted mb-2">
-                    Consultation Days & Times
+                    Consultation Days &amp; Times
                   </h3>
                   {hasConfirmedClinic ? (
                     <div className="bg-surface border border-border rounded-2xl p-4">
@@ -242,38 +266,83 @@ export default async function DoctorProfilePage({
                 </div>
               </div>
 
-              {/* Channeling Info Card */}
+              {/* Specialty Clinical Scope (Bilingual English & Sinhala) */}
+              {specialtyInfo && (
+                <div className="bg-white border border-border rounded-3xl p-6 sm:p-8 shadow-sm">
+                  <h2 className="text-xl font-bold text-primary flex items-center gap-2.5 mb-4 pb-4 border-b border-border">
+                    <Info className="text-accent shrink-0" size={22} />
+                    <span>About {specialtyInfo.name} Consultations</span>
+                  </h2>
+                  <div className="space-y-3 text-sm text-muted leading-relaxed">
+                    <p>{specialtyInfo.englishDescription}</p>
+                    <p className="font-sinhala text-foreground/80 bg-surface rounded-2xl p-4 border border-border">
+                      {specialtyInfo.sinhalaDescription}
+                    </p>
+                  </div>
+                </div>
+              )}
+
+              {/* Channeling Info & Contextual Links Card */}
               <div className="bg-white border border-border rounded-3xl p-6 sm:p-8 shadow-sm">
                 <h2 className="text-xl font-bold text-primary mb-3">
-                  Consultation & Hospital Services
+                  Consultation &amp; Hospital Services
                 </h2>
                 <p className="text-sm text-muted leading-relaxed mb-4">
-                  Gomez Hospital Avissawella provides private doctor channeling with fully
-                  supported diagnostic and clinical facilities. Diagnostic tests, imaging, and
-                  prescriptions recommended by {doctor.name} can be completed on-site via our
-                  laboratory, pharmacy, and diagnostic departments.
+                  Gomez Hospital Avissawella provides private doctor channeling with on-site
+                  diagnostic and clinical facilities. Tests, imaging, and prescriptions recommended
+                  by {doctor.name} can be arranged through our laboratory, pharmacy, and diagnostic
+                  departments.
                 </p>
                 <div className="flex flex-wrap gap-2 text-xs">
                   <Link
                     href={`/doctors?specialty=${encodeURIComponent(doctor.specialty)}`}
                     className="inline-flex items-center px-3 py-1.5 rounded-full bg-surface hover:bg-accent-soft text-primary hover:text-accent border border-border transition-colors font-medium"
                   >
-                    All {displaySpecialty} Consultants &rarr;
+                    All {pluralSpecialty} &rarr;
                   </Link>
-                  <Link
-                    href="/services"
-                    className="inline-flex items-center px-3 py-1.5 rounded-full bg-surface hover:bg-accent-soft text-primary hover:text-accent border border-border transition-colors font-medium"
-                  >
-                    Hospital Services &rarr;
-                  </Link>
+                  {relatedLinks.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className="inline-flex items-center px-3 py-1.5 rounded-full bg-surface hover:bg-accent-soft text-primary hover:text-accent border border-border transition-colors font-medium"
+                    >
+                      {item.label} &rarr;
+                    </Link>
+                  ))}
                   <Link
                     href="/contact"
                     className="inline-flex items-center px-3 py-1.5 rounded-full bg-surface hover:bg-accent-soft text-primary hover:text-accent border border-border transition-colors font-medium"
                   >
-                    Contact & Directions &rarr;
+                    Contact &amp; Directions &rarr;
                   </Link>
                 </div>
               </div>
+
+              {/* Peer Specialists in Same Specialty */}
+              {peerDoctors.length > 0 && (
+                <div className="bg-white border border-border rounded-3xl p-6 sm:p-8 shadow-sm">
+                  <h2 className="text-xl font-bold text-primary flex items-center gap-2.5 mb-4 pb-4 border-b border-border">
+                    <Users className="text-accent shrink-0" size={22} />
+                    <span>Other {pluralSpecialty} at Gomez Hospital</span>
+                  </h2>
+                  <ul className="grid sm:grid-cols-2 gap-3">
+                    {peerDoctors.map((peer) => (
+                      <li key={peer.name}>
+                        <Link
+                          href={`/doctors/${getDoctorSlug(peer)}`}
+                          className="block rounded-2xl border border-border bg-surface/70 hover:bg-accent-soft/50 hover:border-accent/40 p-4 transition-colors"
+                        >
+                          <div className="font-semibold text-primary text-sm">{peer.name}</div>
+                          <div className="text-xs text-muted mt-1">{peer.hospital}</div>
+                          <div className="text-xs text-accent font-medium mt-1">
+                            {peer.clinicDays}
+                          </div>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </div>
 
             {/* Right Sidebar: Booking Card */}
