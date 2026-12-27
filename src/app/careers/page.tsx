@@ -137,19 +137,19 @@ export default function CareersPage() {
                 Explore our available career opportunities under the <strong className="text-primary">Vacancies</strong>{" "}
                 section and take the next step in your career with Gomez Hospital.
               </p>
-              <div className="flex flex-col sm:flex-row gap-3 pt-2">
+              <div className="flex flex-col sm:flex-row gap-3 pt-2 min-w-0">
                 <a
                   href={`mailto:${careersEmail}`}
-                  className="inline-flex items-center gap-2 rounded-full bg-accent-soft text-primary hover:text-accent font-semibold px-5 py-3 transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full bg-accent-soft text-primary hover:text-accent font-semibold px-4 sm:px-5 py-3 transition-colors max-w-full min-w-0 text-xs sm:text-base break-all"
                 >
-                  <Mail size={17} className="text-accent" />
-                  {careersEmail}
+                  <Mail size={17} className="text-accent shrink-0" />
+                  <span className="min-w-0 break-all">{careersEmail}</span>
                 </a>
                 <a
                   href="tel:+94742028741"
-                  className="inline-flex items-center gap-2 rounded-full bg-accent-soft text-primary hover:text-accent font-semibold px-5 py-3 transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full bg-accent-soft text-primary hover:text-accent font-semibold px-4 sm:px-5 py-3 transition-colors text-xs sm:text-base shrink-0"
                 >
-                  <Phone size={17} className="text-accent" />
+                  <Phone size={17} className="text-accent shrink-0" />
                   +94 74 202 8741
                 </a>
               </div>

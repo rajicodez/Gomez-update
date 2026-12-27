@@ -27,8 +27,9 @@ export const branches: Branch[] = [
     address: "93/4/1, Main Street, Hanwella",
     phones: ["036 225 0550", "077 143 9944"],
     hours: [
+      { label: "Every Day", value: "7:00 AM – 11:00 PM" },
       { label: "Emergency", value: "Open 24/7" },
-      { label: "Laboratory", value: "6:00 AM ΓÇô 9:00 PM" },
+      { label: "Laboratory", value: "7:00 AM – 8:00 PM" },
     ],
     mapEmbed:
       "https://maps.google.com/maps?q=W35J%2B65%20Hanwella&t=&z=13&ie=UTF8&iwloc=&output=embed",
