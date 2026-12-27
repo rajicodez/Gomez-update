@@ -16,7 +16,7 @@ import { canonicalUrl, createPageMetadata } from "@/lib/seo";
 const hanwellaServices = [
   { name: "Emergency Treatment Unit (ETU)", icon: Activity },
   { name: "Outpatient Department (OPD)", hours: "8:00 AM – 11:00 PM", icon: Stethoscope },
-  { name: "X-Ray Services", hours: "9:00 AM – 8:00 PM", icon: ScanLine },
+  { name: "X-Ray Services", hours: "8:00 AM – 8:00 PM", icon: ScanLine },
   { name: "Laboratory Services", hours: "7:00 AM – 8:00 PM", icon: TestTubes },
   { name: "Pharmacy Services", hours: "7:00 AM – 11:00 PM", icon: Pill },
   { name: "Specialist Doctor Consultation Services", icon: Users },
@@ -76,7 +76,27 @@ export default async function BranchPage({ params }: { params: Promise<{ slug: s
         "@context": "https://schema.org", "@type": "MedicalClinic",
         "@id": canonicalUrl(`/branches/${branch.slug}`) + "#clinic",
         name: branch.name, description: branch.description,
-        ...(branch.slug === "hanwella" ? { alternateName: "Gomez Channel & Medical Center Hanwella" } : {}),
+        ...(branch.slug === "hanwella"
+          ? {
+              alternateName: "Gomez Channel & Medical Center Hanwella",
+              openingHoursSpecification: [
+                {
+                  "@type": "OpeningHoursSpecification",
+                  dayOfWeek: [
+                    "Monday",
+                    "Tuesday",
+                    "Wednesday",
+                    "Thursday",
+                    "Friday",
+                    "Saturday",
+                    "Sunday",
+                  ],
+                  opens: "07:00",
+                  closes: "23:00",
+                },
+              ],
+            }
+          : {}),
         url: "https://gomezhospital.com/branches/" + branch.slug,
         image: "https://gomezhospital.com" + branch.image,
         telephone: branch.phones,
@@ -143,7 +163,7 @@ export default async function BranchPage({ params }: { params: Promise<{ slug: s
                     Outpatient Department (OPD)
                   </h2>
                   <p className="text-muted mt-1.5 text-sm lg:text-base">
-                    Open daily from 8:00 AM to 11:00 PM
+                    Open daily: 8:00 AM – 11:00 PM
                   </p>
                 </div>
               </div>
@@ -212,7 +232,7 @@ export default async function BranchPage({ params }: { params: Promise<{ slug: s
                             {service.name}
                           </span>
                           {service.hours && (
-                            <span className="font-semibold text-accent text-xs whitespace-nowrap bg-accent/10 px-1.5 py-0.5 rounded shrink-0">{service.hours.replace(":00 AM", " AM").replace(":00 PM", " PM").replace(" AM – ", "–").replace(" PM", "")}</span>
+                            <span className="font-semibold text-accent text-xs whitespace-nowrap bg-accent/10 px-1.5 py-0.5 rounded shrink-0">{service.hours}</span>
                           )}
                         </li>
                       );

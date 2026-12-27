@@ -18,29 +18,29 @@ export function Header() {
     <header
       className="relative inset-x-0 z-40 bg-white shadow-sm border-b border-border"
     >
-      <div className="max-w-[88rem] mx-auto flex items-center justify-between px-4 sm:px-6 h-16 lg:h-20">
-        <Link href="/" className="flex items-center" onClick={() => setOpen(false)}>
-          <div className="relative h-12 w-[150px] lg:h-[72px] lg:w-[220px] shrink-0 overflow-hidden">
+      <div className="max-w-[88rem] mx-auto flex items-center justify-between gap-2 px-4 sm:px-6 h-16 lg:h-20">
+        <Link href="/" className="flex items-center shrink-0" onClick={() => setOpen(false)}>
+          <div className="relative h-12 w-[150px] lg:h-[64px] lg:w-[170px] xl:h-[72px] xl:w-[220px] shrink-0 overflow-hidden">
             <Image
               src="/images/gomez_logo.png"
               alt="Gomez Hospital logo"
               width={3776}
               height={2250}
-              sizes="(min-width: 1024px) 220px, 150px"
+              sizes="(min-width: 1280px) 220px, (min-width: 1024px) 170px, 150px"
               className="absolute left-1/2 top-1/2 h-auto w-full -translate-x-1/2 -translate-y-1/2"
               priority
             />
           </div>
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-1">
+        <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 min-w-0">
           {navLinks.map((link) =>
             link.children ? (
               <div key={link.label} className="relative group">
                 <button
                   type="button"
                   aria-haspopup="true"
-                  className="flex items-center gap-1 px-3 py-2 text-sm font-medium text-foreground/80 hover:text-accent hover:bg-surface transition-colors rounded-md"
+                  className="flex items-center gap-1 px-2 xl:px-3 py-2 text-[13px] xl:text-sm font-medium text-foreground/80 hover:text-accent hover:bg-surface transition-colors rounded-md whitespace-nowrap"
                 >
                   {link.label}
                   <ChevronDown
@@ -66,7 +66,7 @@ export function Header() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="px-3 py-2 text-sm font-medium text-foreground/80 hover:text-accent hover:bg-surface transition-colors rounded-md"
+                className="px-2 xl:px-3 py-2 text-[13px] xl:text-sm font-medium text-foreground/80 hover:text-accent hover:bg-surface transition-colors rounded-md whitespace-nowrap"
               >
                 {link.label}
               </Link>
@@ -74,8 +74,8 @@ export function Header() {
           )}
         </nav>
 
-        <div className="hidden lg:flex items-center gap-3">
-          <BookingButton className="bg-accent-2 hover:bg-accent text-white text-sm font-semibold px-5 py-2.5 rounded-full transition-colors shadow-md shadow-accent/30 whitespace-nowrap">
+        <div className="hidden lg:flex items-center gap-3 shrink-0">
+          <BookingButton className="bg-accent-2 hover:bg-accent text-white text-[13px] xl:text-sm font-semibold px-4 xl:px-5 py-2.5 rounded-full transition-colors shadow-md shadow-accent/30 whitespace-nowrap">
             Book Appointment
           </BookingButton>
         </div>
